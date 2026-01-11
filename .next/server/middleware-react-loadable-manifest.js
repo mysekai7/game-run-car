@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"app/page.tsx -> @/components/GameCanvas":{"id":347,"files":["static/chunks/b536a0f1.654fa0730d98063c.js","static/chunks/347.c035ca97fa7c81ed.js"]}}';

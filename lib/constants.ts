@@ -33,45 +33,49 @@ export const GAME_CONFIG = {
     DESPAWN_DISTANCE: -10,
 };
 
-// Color palette - Cyberpunk Theme
+// Color palette - Bright Cyberpunk Theme
 export const COLORS = {
     // Main elements
     CAR: 0x00ffff, // Neon cyan
     CAR_ACCENT: 0xff00ff, // Neon magenta
-    ROAD: 0x0a0a0f, // Very dark blue-black
+    ROAD: 0x1a1a3e, // Dark purple-blue road
     LANE_DIVIDER: 0x00ffff, // Neon cyan
     COIN: 0xffff00, // Neon yellow
     OBSTACLE_CONE: 0xff00ff, // Neon magenta
     OBSTACLE_CAR: 0x9d00ff, // Neon purple
-    BACKGROUND: 0x0a0a1a, // Dark blue-black
+    BACKGROUND: 0x1a0a3e, // Purple-blue background
 
-    // Cyberpunk environment colors
-    SKY_TOP: 0x0a0a1a, // Dark night sky
-    SKY_MIDDLE: 0x1a0a2e, // Dark purple
-    SKY_BOTTOM: 0x2d1b4e, // Purple horizon glow
-    GROUND: 0x0a0a0f, // Very dark
-    NEON_PINK: 0xff00ff, // Magenta
+    // Bright Cyberpunk sky colors
+    SKY_TOP: 0x0f0a2e, // Deep purple
+    SKY_MIDDLE: 0x2d1b6e, // Bright purple
+    SKY_BOTTOM: 0xff6b9d, // Pink horizon
+    GROUND: 0x1a1a3e, // Dark purple ground
+
+    // Neon Colors (Brighter)
+    NEON_PINK: 0xff1493, // Deep pink (brighter)
     NEON_CYAN: 0x00ffff, // Cyan
-    NEON_PURPLE: 0x9d00ff, // Purple
-    NEON_BLUE: 0x0080ff, // Electric blue
-    NEON_GREEN: 0x00ff00, // Matrix green
+    NEON_PURPLE: 0xbf00ff, // Bright purple
+    NEON_BLUE: 0x00bfff, // Deep sky blue
+    NEON_GREEN: 0x39ff14, // Neon green
     NEON_YELLOW: 0xffff00, // Yellow
     NEON_ORANGE: 0xff6600, // Orange
+    NEON_RED: 0xff073a, // Neon red
 
-    // Building colors
-    BUILDING_DARK: 0x0a0a15, // Dark building base
-    BUILDING_ACCENT: 0x1a1a2e, // Slightly lighter
+    // Building colors (Brighter)
+    BUILDING_DARK: 0x1a1a4e, // Dark blue-purple
+    BUILDING_ACCENT: 0x2a2a6e, // Lighter purple
     WINDOW_GLOW: 0x00ffff, // Cyan windows
 
-    // Road elements
+    // Road elements (Brighter)
     ROAD_EDGE: 0xff00ff, // Magenta road edge
     ROAD_CENTER: 0x00ffff, // Cyan center line
+    ROAD_SURFACE: 0x2a1a4e, // Purple road surface
 
     // Legacy (for compatibility)
-    GRASS: 0x0a0a0f,
-    TREE_TRUNK: 0x1a1a2e,
-    TREE_LEAVES: 0x00ff00,
-    CLOUD: 0x1a0a2e,
+    GRASS: 0x1a1a3e, // Dark purple ground
+    TREE_TRUNK: 0x4a2a6e,
+    TREE_LEAVES: 0x39ff14,
+    CLOUD: 0xff6b9d,
 };
 
 // LocalStorage keys

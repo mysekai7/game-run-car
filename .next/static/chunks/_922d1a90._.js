@@ -56,36 +56,39 @@ const COLORS = {
     // Main elements
     CAR: 0x00ffff,
     CAR_ACCENT: 0xff00ff,
-    ROAD: 0x0a0a0f,
+    ROAD: 0x1a1a3e,
     LANE_DIVIDER: 0x00ffff,
     COIN: 0xffff00,
     OBSTACLE_CONE: 0xff00ff,
     OBSTACLE_CAR: 0x9d00ff,
-    BACKGROUND: 0x0a0a1a,
-    // Cyberpunk environment colors
-    SKY_TOP: 0x0a0a1a,
-    SKY_MIDDLE: 0x1a0a2e,
-    SKY_BOTTOM: 0x2d1b4e,
-    GROUND: 0x0a0a0f,
-    NEON_PINK: 0xff00ff,
+    BACKGROUND: 0x1a0a3e,
+    // Bright Cyberpunk sky colors
+    SKY_TOP: 0x0f0a2e,
+    SKY_MIDDLE: 0x2d1b6e,
+    SKY_BOTTOM: 0xff6b9d,
+    GROUND: 0x1a1a3e,
+    // Neon Colors (Brighter)
+    NEON_PINK: 0xff1493,
     NEON_CYAN: 0x00ffff,
-    NEON_PURPLE: 0x9d00ff,
-    NEON_BLUE: 0x0080ff,
-    NEON_GREEN: 0x00ff00,
+    NEON_PURPLE: 0xbf00ff,
+    NEON_BLUE: 0x00bfff,
+    NEON_GREEN: 0x39ff14,
     NEON_YELLOW: 0xffff00,
     NEON_ORANGE: 0xff6600,
-    // Building colors
-    BUILDING_DARK: 0x0a0a15,
-    BUILDING_ACCENT: 0x1a1a2e,
+    NEON_RED: 0xff073a,
+    // Building colors (Brighter)
+    BUILDING_DARK: 0x1a1a4e,
+    BUILDING_ACCENT: 0x2a2a6e,
     WINDOW_GLOW: 0x00ffff,
-    // Road elements
+    // Road elements (Brighter)
     ROAD_EDGE: 0xff00ff,
     ROAD_CENTER: 0x00ffff,
+    ROAD_SURFACE: 0x2a1a4e,
     // Legacy (for compatibility)
-    GRASS: 0x0a0a0f,
-    TREE_TRUNK: 0x1a1a2e,
-    TREE_LEAVES: 0x00ff00,
-    CLOUD: 0x1a0a2e
+    GRASS: 0x1a1a3e,
+    TREE_TRUNK: 0x4a2a6e,
+    TREE_LEAVES: 0x39ff14,
+    CLOUD: 0xff6b9d
 };
 const STORAGE_KEYS = {
     SETTINGS: "play-run-car-settings",

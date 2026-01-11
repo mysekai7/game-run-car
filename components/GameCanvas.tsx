@@ -179,7 +179,7 @@ export default function GameCanvas({
         obj.children.forEach(child => disposeObject3D(child));
     }
 
-    // Create cyberpunk sky with gradient and neon horizon
+    // Create bright cyberpunk sky with vibrant gradient
     function createCyberpunkSky(scene: THREE.Scene) {
         // Create sky gradient backdrop
         const skyGeometry = new THREE.PlaneGeometry(300, 150);
@@ -189,27 +189,39 @@ export default function GameCanvas({
         const skyCtx = skyCanvas.getContext('2d');
 
         if (skyCtx) {
-            // Cyberpunk gradient: dark top to purple/pink horizon
+            // Bright Cyberpunk gradient: purple to pink to orange sunset
             const gradient = skyCtx.createLinearGradient(0, 0, 0, 512);
-            gradient.addColorStop(0, '#0a0a1a'); // Dark top
-            gradient.addColorStop(0.4, '#1a0a2e'); // Dark purple
-            gradient.addColorStop(0.7, '#2d1b4e'); // Purple
-            gradient.addColorStop(0.85, '#4a1a6b'); // Bright purple
-            gradient.addColorStop(0.95, '#ff00ff'); // Neon magenta horizon glow
-            gradient.addColorStop(1, '#00ffff'); // Cyan at bottom
+            gradient.addColorStop(0, '#1a0a3e'); // Deep purple top
+            gradient.addColorStop(0.2, '#3d1a6d'); // Rich purple
+            gradient.addColorStop(0.4, '#6b2d8e'); // Bright purple
+            gradient.addColorStop(0.55, '#ff1493'); // Deep pink
+            gradient.addColorStop(0.7, '#ff6b9d'); // Light pink
+            gradient.addColorStop(0.85, '#ff8c42'); // Orange
+            gradient.addColorStop(0.95, '#ffdd00'); // Yellow horizon glow
+            gradient.addColorStop(1, '#00ffff'); // Cyan reflection
             skyCtx.fillStyle = gradient;
             skyCtx.fillRect(0, 0, 512, 512);
 
-            // Add some "stars" (small dots)
-            skyCtx.fillStyle = '#ffffff';
-            for (let i = 0; i < 100; i++) {
+            // Add bright stars with glow
+            for (let i = 0; i < 150; i++) {
                 const x = Math.random() * 512;
-                const y = Math.random() * 300; // Only in upper part
-                const size = Math.random() * 2;
+                const y = Math.random() * 250;
+                const size = Math.random() * 2 + 0.5;
+                const colors = ['#ffffff', '#00ffff', '#ff1493', '#ffff00'];
+                skyCtx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
                 skyCtx.beginPath();
                 skyCtx.arc(x, y, size, 0, Math.PI * 2);
                 skyCtx.fill();
             }
+
+            // Add neon sun/moon
+            const sunGradient = skyCtx.createRadialGradient(400, 380, 0, 400, 380, 60);
+            sunGradient.addColorStop(0, '#ffff00');
+            sunGradient.addColorStop(0.3, '#ff8c00');
+            sunGradient.addColorStop(0.6, 'rgba(255, 100, 100, 0.5)');
+            sunGradient.addColorStop(1, 'rgba(255, 100, 100, 0)');
+            skyCtx.fillStyle = sunGradient;
+            skyCtx.fillRect(340, 320, 120, 120);
         }
 
         const skyTexture = new THREE.CanvasTexture(skyCanvas);
@@ -221,12 +233,13 @@ export default function GameCanvas({
         skyBackdrop.position.set(0, 30, 80);
         scene.add(skyBackdrop);
 
-        // Add neon "clouds" (floating geometric shapes)
+        // Add brighter neon "clouds" (floating geometric shapes)
         const neonClouds: THREE.Group[] = [];
-        for (let z = -10; z < GAME_CONFIG.ROAD_LENGTH + 30; z += 15) {
+        for (let z = -10; z < GAME_CONFIG.ROAD_LENGTH + 30; z += 12) {
             const cloudConfigs = [
-                { x: -20 + Math.random() * 8, y: 18 + Math.random() * 10, scale: 0.5 + Math.random() * 0.5 },
-                { x: 15 + Math.random() * 8, y: 20 + Math.random() * 8, scale: 0.4 + Math.random() * 0.6 },
+                { x: -20 + Math.random() * 8, y: 15 + Math.random() * 12, scale: 0.6 + Math.random() * 0.6 },
+                { x: 15 + Math.random() * 8, y: 18 + Math.random() * 10, scale: 0.5 + Math.random() * 0.7 },
+                { x: -8 + Math.random() * 16, y: 25 + Math.random() * 8, scale: 0.4 + Math.random() * 0.4 },
             ];
 
             cloudConfigs.forEach(config => {
@@ -240,30 +253,33 @@ export default function GameCanvas({
         cloudsRef.current = neonClouds;
     }
 
-    // Create neon geometric cloud (cyberpunk style)
+    // Create bright neon geometric cloud (cyberpunk style)
     function createNeonCloud(): THREE.Group {
         const cloud = new THREE.Group();
 
-        // Use geometric shapes with neon glow effect
-        const colors = [COLORS.NEON_PURPLE, COLORS.NEON_PINK, COLORS.NEON_CYAN];
+        // Use brighter geometric shapes with strong neon glow
+        const colors = [COLORS.NEON_PURPLE, COLORS.NEON_PINK, COLORS.NEON_CYAN, COLORS.NEON_YELLOW, COLORS.NEON_ORANGE];
         const color = colors[Math.floor(Math.random() * colors.length)];
 
-        // Main shape - stretched box or diamond
+        // Main shape - varied geometric forms
         const shapeType = Math.random();
         let geometry: THREE.BufferGeometry;
 
-        if (shapeType < 0.5) {
+        if (shapeType < 0.33) {
             // Elongated box
-            geometry = new THREE.BoxGeometry(3, 0.3, 0.3);
-        } else {
+            geometry = new THREE.BoxGeometry(4, 0.4, 0.4);
+        } else if (shapeType < 0.66) {
             // Diamond/octahedron
-            geometry = new THREE.OctahedronGeometry(0.8, 0);
+            geometry = new THREE.OctahedronGeometry(1, 0);
+        } else {
+            // Torus ring
+            geometry = new THREE.TorusGeometry(0.8, 0.15, 8, 16);
         }
 
         const material = new THREE.MeshBasicMaterial({
             color: color,
             transparent: true,
-            opacity: 0.3,
+            opacity: 0.5,
         });
         const shape = new THREE.Mesh(geometry, material);
         cloud.add(shape);
@@ -273,7 +289,7 @@ export default function GameCanvas({
         const edgeMaterial = new THREE.LineBasicMaterial({
             color: color,
             transparent: true,
-            opacity: 0.8,
+            opacity: 1.0,
         });
         const edges = new THREE.LineSegments(edgeGeometry, edgeMaterial);
         cloud.add(edges);
@@ -387,28 +403,32 @@ export default function GameCanvas({
         return building;
     }
 
-    // Create road with lanes
+    // Create bright neon road with lanes
     function createRoad(): THREE.Group {
         const road = new THREE.Group();
         const dividers: THREE.Mesh[] = [];
 
-        // Grass ground (sides of the road)
+        // Ground (sides of the road) - dark purple
         const grassGeometry = new THREE.PlaneGeometry(60, GAME_CONFIG.ROAD_LENGTH + 20);
         const grassMaterial = new THREE.MeshStandardMaterial({
-            color: COLORS.GRASS,
+            color: COLORS.GROUND,
+            emissive: 0x1a0a2e,
+            emissiveIntensity: 0.2,
         });
         const grassMesh = new THREE.Mesh(grassGeometry, grassMaterial);
         grassMesh.rotation.x = -Math.PI / 2;
         grassMesh.position.set(0, -0.01, GAME_CONFIG.ROAD_LENGTH / 2);
         road.add(grassMesh);
 
-        // Road surface
+        // Road surface - dark purple with subtle glow
         const roadGeometry = new THREE.PlaneGeometry(
             GAME_CONFIG.ROAD_WIDTH,
             GAME_CONFIG.ROAD_LENGTH
         );
         const roadMaterial = new THREE.MeshStandardMaterial({
             color: COLORS.ROAD,
+            emissive: 0x1a1a3e,
+            emissiveIntensity: 0.3,
             side: THREE.DoubleSide,
         });
         const roadMesh = new THREE.Mesh(roadGeometry, roadMaterial);
@@ -416,33 +436,51 @@ export default function GameCanvas({
         roadMesh.position.set(0, 0, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
         road.add(roadMesh);
 
-        // Road edge lines (yellow)
-        const edgeLineGeometry = new THREE.PlaneGeometry(0.2, GAME_CONFIG.ROAD_LENGTH);
+        // Neon edge lines (bright pink/magenta) - thicker with glow
+        const edgeLineGeometry = new THREE.PlaneGeometry(0.3, GAME_CONFIG.ROAD_LENGTH);
         const edgeLineMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.ROAD_EDGE,
+            color: COLORS.NEON_PINK,
         });
 
         // Left edge line
         const leftEdge = new THREE.Mesh(edgeLineGeometry, edgeLineMaterial);
         leftEdge.rotation.x = -Math.PI / 2;
-        leftEdge.position.set(-GAME_CONFIG.ROAD_WIDTH / 2 + 0.1, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        leftEdge.position.set(-GAME_CONFIG.ROAD_WIDTH / 2 + 0.15, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
         road.add(leftEdge);
+
+        // Left edge glow
+        const glowGeometry = new THREE.PlaneGeometry(0.8, GAME_CONFIG.ROAD_LENGTH);
+        const glowMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_PINK,
+            transparent: true,
+            opacity: 0.2,
+        });
+        const leftGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+        leftGlow.rotation.x = -Math.PI / 2;
+        leftGlow.position.set(-GAME_CONFIG.ROAD_WIDTH / 2 + 0.15, 0.01, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(leftGlow);
 
         // Right edge line
         const rightEdge = new THREE.Mesh(edgeLineGeometry, edgeLineMaterial);
         rightEdge.rotation.x = -Math.PI / 2;
-        rightEdge.position.set(GAME_CONFIG.ROAD_WIDTH / 2 - 0.1, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        rightEdge.position.set(GAME_CONFIG.ROAD_WIDTH / 2 - 0.15, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
         road.add(rightEdge);
 
-        // Lane dividers (white dashed lines)
-        const dividerGeometry = new THREE.PlaneGeometry(0.15, 2.5);
+        // Right edge glow
+        const rightGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+        rightGlow.rotation.x = -Math.PI / 2;
+        rightGlow.position.set(GAME_CONFIG.ROAD_WIDTH / 2 - 0.15, 0.01, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(rightGlow);
+
+        // Lane dividers (bright cyan neon)
+        const dividerGeometry = new THREE.PlaneGeometry(0.2, 3);
         const dividerMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.LANE_DIVIDER,
+            color: COLORS.NEON_CYAN,
         });
 
         // Create multiple divider segments that will be animated
         const dividerSpacing = 5;
-        const numDividers = 15; // Enough to cover visible road
+        const numDividers = 15;
 
         for (let i = 0; i < numDividers; i++) {
             const z = -5 + i * dividerSpacing;
@@ -450,119 +488,189 @@ export default function GameCanvas({
             // Left divider
             const leftDivider = new THREE.Mesh(dividerGeometry, dividerMaterial);
             leftDivider.rotation.x = -Math.PI / 2;
-            leftDivider.position.set(-GAME_CONFIG.LANE_WIDTH / 2.5, 0.01, z);
+            leftDivider.position.set(-GAME_CONFIG.LANE_WIDTH / 2.5, 0.02, z);
             road.add(leftDivider);
             dividers.push(leftDivider);
 
             // Right divider
             const rightDivider = new THREE.Mesh(dividerGeometry, dividerMaterial);
             rightDivider.rotation.x = -Math.PI / 2;
-            rightDivider.position.set(GAME_CONFIG.LANE_WIDTH / 2.5, 0.01, z);
+            rightDivider.position.set(GAME_CONFIG.LANE_WIDTH / 2.5, 0.02, z);
             road.add(rightDivider);
             dividers.push(rightDivider);
         }
+
+        // Add center line glow strips
+        const centerGlowGeometry = new THREE.PlaneGeometry(0.5, GAME_CONFIG.ROAD_LENGTH);
+        const centerGlowMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_CYAN,
+            transparent: true,
+            opacity: 0.15,
+        });
+
+        const leftCenterGlow = new THREE.Mesh(centerGlowGeometry, centerGlowMaterial);
+        leftCenterGlow.rotation.x = -Math.PI / 2;
+        leftCenterGlow.position.set(-GAME_CONFIG.LANE_WIDTH / 2.5, 0.01, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(leftCenterGlow);
+
+        const rightCenterGlow = new THREE.Mesh(centerGlowGeometry, centerGlowMaterial);
+        rightCenterGlow.rotation.x = -Math.PI / 2;
+        rightCenterGlow.position.set(GAME_CONFIG.LANE_WIDTH / 2.5, 0.01, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(rightCenterGlow);
 
         dividersRef.current = dividers;
         return road;
     }
 
-    // Create a tree decoration
+    // Create a neon holographic tree decoration
     function createTree(): THREE.Group {
         const tree = new THREE.Group();
 
-        // Tree trunk
-        const trunkGeometry = new THREE.CylinderGeometry(0.15, 0.2, 1.5, 8);
-        const trunkMaterial = new THREE.MeshStandardMaterial({
-            color: COLORS.TREE_TRUNK,
+        // Neon tree trunk
+        const trunkGeometry = new THREE.CylinderGeometry(0.1, 0.15, 2, 6);
+        const trunkMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_PURPLE,
+            transparent: true,
+            opacity: 0.8,
         });
         const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
-        trunk.position.y = 0.75;
+        trunk.position.y = 1;
         tree.add(trunk);
 
-        // Tree foliage (3 sphere layers)
-        const foliageGeometry = new THREE.SphereGeometry(0.6, 8, 8);
-        const foliageMaterial = new THREE.MeshStandardMaterial({
-            color: COLORS.TREE_LEAVES,
+        // Wireframe trunk for holographic effect
+        const trunkWireGeometry = new THREE.CylinderGeometry(0.11, 0.16, 2, 6);
+        const trunkWireMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_PINK,
+            wireframe: true,
         });
+        const trunkWire = new THREE.Mesh(trunkWireGeometry, trunkWireMaterial);
+        trunkWire.position.y = 1;
+        tree.add(trunkWire);
 
-        const foliage1 = new THREE.Mesh(foliageGeometry, foliageMaterial);
-        foliage1.position.y = 1.5;
-        tree.add(foliage1);
+        // Neon foliage - geometric shapes
+        const foliageColors = [COLORS.NEON_GREEN, COLORS.NEON_CYAN, COLORS.NEON_YELLOW];
+        const foliageColor = foliageColors[Math.floor(Math.random() * foliageColors.length)];
 
-        const foliage2 = new THREE.Mesh(foliageGeometry, foliageMaterial);
-        foliage2.position.y = 1.8;
-        foliage2.scale.setScalar(0.8);
-        tree.add(foliage2);
+        // Diamond-shaped foliage
+        const foliageGeometry = new THREE.OctahedronGeometry(0.7, 0);
+        const foliageMaterial = new THREE.MeshBasicMaterial({
+            color: foliageColor,
+            transparent: true,
+            opacity: 0.6,
+        });
+        const foliage = new THREE.Mesh(foliageGeometry, foliageMaterial);
+        foliage.position.y = 2.5;
+        foliage.scale.set(1, 1.5, 1);
+        tree.add(foliage);
 
-        const foliage3 = new THREE.Mesh(foliageGeometry, foliageMaterial);
-        foliage3.position.y = 2.1;
-        foliage3.scale.setScalar(0.6);
-        tree.add(foliage3);
+        // Foliage wireframe
+        const foliageWireMaterial = new THREE.MeshBasicMaterial({
+            color: foliageColor,
+            wireframe: true,
+        });
+        const foliageWire = new THREE.Mesh(foliageGeometry, foliageWireMaterial);
+        foliageWire.position.y = 2.5;
+        foliageWire.scale.set(1.05, 1.55, 1.05);
+        tree.add(foliageWire);
+
+        // Point light for glow
+        const treeLight = new THREE.PointLight(foliageColor, 0.5, 3);
+        treeLight.position.y = 2.5;
+        tree.add(treeLight);
 
         return tree;
     }
 
-    // Create a street lamp
+    // Create a neon street lamp
     function createStreetLamp(): THREE.Group {
         const lamp = new THREE.Group();
 
-        // Pole
-        const poleGeometry = new THREE.CylinderGeometry(0.08, 0.08, 2.5, 8);
-        const poleMaterial = new THREE.MeshStandardMaterial({
-            color: 0x555555,
-            metalness: 0.8,
-            roughness: 0.2,
+        // Neon pole
+        const poleGeometry = new THREE.CylinderGeometry(0.05, 0.05, 3, 8);
+        const poleMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_PURPLE,
         });
         const pole = new THREE.Mesh(poleGeometry, poleMaterial);
-        pole.position.y = 1.25;
+        pole.position.y = 1.5;
         lamp.add(pole);
 
-        // Lamp head (box shape)
-        const lampHeadGeometry = new THREE.BoxGeometry(0.3, 0.2, 0.3);
-        const lampHeadMaterial = new THREE.MeshStandardMaterial({
-            color: 0x333333,
+        // Lamp head - glowing ring
+        const lampRingGeometry = new THREE.TorusGeometry(0.25, 0.05, 8, 16);
+        const lampRingMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_CYAN,
         });
-        const lampHead = new THREE.Mesh(lampHeadGeometry, lampHeadMaterial);
-        lampHead.position.y = 2.5;
-        lamp.add(lampHead);
+        const lampRing = new THREE.Mesh(lampRingGeometry, lampRingMaterial);
+        lampRing.rotation.x = Math.PI / 2;
+        lampRing.position.y = 3;
+        lamp.add(lampRing);
 
-        // Light source (emissive)
-        const lightGeometry = new THREE.BoxGeometry(0.25, 0.15, 0.25);
+        // Inner light sphere
+        const lightGeometry = new THREE.SphereGeometry(0.15, 8, 8);
         const lightMaterial = new THREE.MeshBasicMaterial({
-            color: 0xffffcc,
+            color: COLORS.NEON_YELLOW,
         });
         const light = new THREE.Mesh(lightGeometry, lightMaterial);
-        light.position.y = 2.4;
+        light.position.y = 3;
         lamp.add(light);
+
+        // Point light
+        const pointLight = new THREE.PointLight(COLORS.NEON_CYAN, 1, 5);
+        pointLight.position.y = 3;
+        lamp.add(pointLight);
+
+        // Neon strips on pole
+        for (let i = 0; i < 3; i++) {
+            const stripGeometry = new THREE.BoxGeometry(0.02, 0.3, 0.02);
+            const stripMaterial = new THREE.MeshBasicMaterial({
+                color: COLORS.NEON_PINK,
+            });
+            const strip = new THREE.Mesh(stripGeometry, stripMaterial);
+            strip.position.y = 0.5 + i * 0.8;
+            lamp.add(strip);
+        }
 
         return lamp;
     }
 
-    // Create roadside fence segment
+    // Create neon roadside barrier
     function createFence(): THREE.Group {
         const fence = new THREE.Group();
-        const postMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
-        const railMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
 
-        // Two posts
-        const postGeometry = new THREE.BoxGeometry(0.1, 0.8, 0.1);
+        // Neon posts
+        const postGeometry = new THREE.BoxGeometry(0.08, 1, 0.08);
+        const postMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_PINK,
+        });
+
         const post1 = new THREE.Mesh(postGeometry, postMaterial);
-        post1.position.set(-0.4, 0.4, 0);
+        post1.position.set(-0.4, 0.5, 0);
         fence.add(post1);
 
         const post2 = new THREE.Mesh(postGeometry, postMaterial);
-        post2.position.set(0.4, 0.4, 0);
+        post2.position.set(0.4, 0.5, 0);
         fence.add(post2);
 
-        // Horizontal rails
-        const railGeometry = new THREE.BoxGeometry(0.9, 0.05, 0.05);
-        const rail1 = new THREE.Mesh(railGeometry, railMaterial);
-        rail1.position.y = 0.3;
+        // Neon horizontal rails
+        const railGeometry = new THREE.BoxGeometry(0.9, 0.04, 0.04);
+        const railMaterial1 = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_CYAN,
+        });
+        const railMaterial2 = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_YELLOW,
+        });
+
+        const rail1 = new THREE.Mesh(railGeometry, railMaterial1);
+        rail1.position.y = 0.35;
         fence.add(rail1);
 
-        const rail2 = new THREE.Mesh(railGeometry, railMaterial);
-        rail2.position.y = 0.6;
+        const rail2 = new THREE.Mesh(railGeometry, railMaterial2);
+        rail2.position.y = 0.7;
         fence.add(rail2);
+
+        // Point light for glow
+        const fenceLight = new THREE.PointLight(COLORS.NEON_CYAN, 0.3, 2);
+        fenceLight.position.y = 0.5;
+        fence.add(fenceLight);
 
         return fence;
     }
@@ -753,66 +861,77 @@ export default function GameCanvas({
         return crosswalk;
     }
 
-    // Create player car - Cyberpunk style with neon accents
+    // Create player car - Bright Cyberpunk style with vibrant neon
     function createCar(): THREE.Group {
         const car = new THREE.Group();
 
-        // Car body - dark metallic with neon accents
+        // Car body - vibrant neon blue with glow
         const bodyGeometry = new THREE.BoxGeometry(
             GAME_CONFIG.CAR_SIZE.width,
             GAME_CONFIG.CAR_SIZE.height,
             GAME_CONFIG.CAR_SIZE.depth
         );
-        const bodyMaterial = new THREE.MeshStandardMaterial({
-            color: 0x0a0a15, // Very dark base
-            metalness: 0.9,
-            roughness: 0.1,
+        const bodyMaterial = new THREE.MeshBasicMaterial({
+            color: 0x1a1a4e, // Dark blue-purple base
         });
         const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
         body.position.y = GAME_CONFIG.CAR_SIZE.height / 2;
         car.add(body);
 
-        // Neon body edge lines (cyan)
+        // Wireframe overlay for tech look
+        const bodyWireGeometry = new THREE.BoxGeometry(
+            GAME_CONFIG.CAR_SIZE.width + 0.02,
+            GAME_CONFIG.CAR_SIZE.height + 0.02,
+            GAME_CONFIG.CAR_SIZE.depth + 0.02
+        );
+        const bodyWireMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.NEON_CYAN,
+            wireframe: true,
+        });
+        const bodyWire = new THREE.Mesh(bodyWireGeometry, bodyWireMaterial);
+        bodyWire.position.y = GAME_CONFIG.CAR_SIZE.height / 2;
+        car.add(bodyWire);
+
+        // Bright neon body edge lines
         const edgePositions = [
             { x: -GAME_CONFIG.CAR_SIZE.width / 2, y: GAME_CONFIG.CAR_SIZE.height / 2, z: 0 },
             { x: GAME_CONFIG.CAR_SIZE.width / 2, y: GAME_CONFIG.CAR_SIZE.height / 2, z: 0 },
+            { x: 0, y: GAME_CONFIG.CAR_SIZE.height, z: 0 },
         ];
-        edgePositions.forEach(pos => {
-            const edgeGeometry = new THREE.BoxGeometry(0.03, 0.03, GAME_CONFIG.CAR_SIZE.depth);
-            const edgeMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_CYAN });
+        edgePositions.forEach((pos, i) => {
+            const edgeGeometry = new THREE.BoxGeometry(0.05, 0.05, GAME_CONFIG.CAR_SIZE.depth);
+            const edgeMaterial = new THREE.MeshBasicMaterial({
+                color: i === 2 ? COLORS.NEON_YELLOW : COLORS.NEON_CYAN
+            });
             const edge = new THREE.Mesh(edgeGeometry, edgeMaterial);
             edge.position.set(pos.x, pos.y, pos.z);
             car.add(edge);
         });
 
-        // Car roof (smaller box on top)
+        // Car roof
         const roofGeometry = new THREE.BoxGeometry(
             GAME_CONFIG.CAR_SIZE.width * 0.7,
             GAME_CONFIG.CAR_SIZE.height * 0.6,
             GAME_CONFIG.CAR_SIZE.depth * 0.5
         );
-        const roofMaterial = new THREE.MeshStandardMaterial({
-            color: 0x0a0a15,
-            metalness: 0.9,
-            roughness: 0.1,
+        const roofMaterial = new THREE.MeshBasicMaterial({
+            color: 0x2a2a6e,
         });
         const roof = new THREE.Mesh(roofGeometry, roofMaterial);
         roof.position.y = GAME_CONFIG.CAR_SIZE.height + 0.15;
         roof.position.z = -0.2;
         car.add(roof);
 
-        // Windshield (front) - Cyberpunk tinted
+        // Windshield - bright cyan tinted
         const windshieldGeometry = new THREE.BoxGeometry(
             GAME_CONFIG.CAR_SIZE.width * 0.68,
             GAME_CONFIG.CAR_SIZE.height * 0.5,
             0.05
         );
-        const glassMaterial = new THREE.MeshStandardMaterial({
+        const glassMaterial = new THREE.MeshBasicMaterial({
             color: COLORS.NEON_CYAN,
             transparent: true,
-            opacity: 0.3,
-            metalness: 0.9,
-            roughness: 0.1,
+            opacity: 0.5,
         });
         const windshield = new THREE.Mesh(windshieldGeometry, glassMaterial);
         windshield.position.y = GAME_CONFIG.CAR_SIZE.height + 0.1;
@@ -825,9 +944,9 @@ export default function GameCanvas({
         rearWindow.position.z = -0.7;
         car.add(rearWindow);
 
-        // Headlights (front) - Neon cyan
-        const headlightGeometry = new THREE.BoxGeometry(0.2, 0.1, 0.1);
-        const headlightMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_CYAN });
+        // Headlights - bright yellow neon
+        const headlightGeometry = new THREE.BoxGeometry(0.25, 0.12, 0.1);
+        const headlightMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_YELLOW });
 
         const leftHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
         leftHeadlight.position.set(-0.4, 0.35, 1.05);
@@ -837,13 +956,13 @@ export default function GameCanvas({
         rightHeadlight.position.set(0.4, 0.35, 1.05);
         car.add(rightHeadlight);
 
-        // Add headlight glow
-        const headlightGlow = new THREE.PointLight(COLORS.NEON_CYAN, 0.5, 3);
-        headlightGlow.position.set(0, 0.35, 1.2);
+        // Headlight glow - brighter
+        const headlightGlow = new THREE.PointLight(COLORS.NEON_YELLOW, 1, 5);
+        headlightGlow.position.set(0, 0.35, 1.5);
         car.add(headlightGlow);
 
-        // Taillights (rear) - Neon magenta
-        const taillightGeometry = new THREE.BoxGeometry(0.2, 0.1, 0.08);
+        // Taillights - bright pink
+        const taillightGeometry = new THREE.BoxGeometry(0.25, 0.12, 0.08);
         const taillightMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_PINK });
 
         const leftTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
@@ -854,29 +973,27 @@ export default function GameCanvas({
         rightTaillight.position.set(0.4, 0.35, -1.04);
         car.add(rightTaillight);
 
-        // Add taillight glow
-        const taillightGlow = new THREE.PointLight(COLORS.NEON_PINK, 0.3, 2);
-        taillightGlow.position.set(0, 0.35, -1.2);
+        // Taillight glow - brighter
+        const taillightGlow = new THREE.PointLight(COLORS.NEON_PINK, 0.8, 4);
+        taillightGlow.position.set(0, 0.35, -1.5);
         car.add(taillightGlow);
 
-        // Front bumper with neon strip
+        // Front bumper with bright neon strip
         const bumperGeometry = new THREE.BoxGeometry(
             GAME_CONFIG.CAR_SIZE.width + 0.1,
             0.15,
             0.2
         );
-        const bumperMaterial = new THREE.MeshStandardMaterial({
-            color: 0x0a0a15,
-            metalness: 0.8,
-            roughness: 0.2,
+        const bumperMaterial = new THREE.MeshBasicMaterial({
+            color: 0x1a1a3e,
         });
         const frontBumper = new THREE.Mesh(bumperGeometry, bumperMaterial);
         frontBumper.position.set(0, 0.15, 1.1);
         car.add(frontBumper);
 
-        // Front neon strip
-        const frontNeonGeometry = new THREE.BoxGeometry(GAME_CONFIG.CAR_SIZE.width, 0.05, 0.05);
-        const frontNeonMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_CYAN });
+        // Front neon strip - yellow
+        const frontNeonGeometry = new THREE.BoxGeometry(GAME_CONFIG.CAR_SIZE.width, 0.08, 0.08);
+        const frontNeonMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_YELLOW });
         const frontNeon = new THREE.Mesh(frontNeonGeometry, frontNeonMaterial);
         frontNeon.position.set(0, 0.08, 1.15);
         car.add(frontNeon);
@@ -886,43 +1003,40 @@ export default function GameCanvas({
         rearBumper.position.set(0, 0.15, -1.1);
         car.add(rearBumper);
 
-        // Rear neon strip
+        // Rear neon strip - pink
         const rearNeonMaterial = new THREE.MeshBasicMaterial({ color: COLORS.NEON_PINK });
         const rearNeon = new THREE.Mesh(frontNeonGeometry, rearNeonMaterial);
         rearNeon.position.set(0, 0.08, -1.15);
         car.add(rearNeon);
 
-        // Underglow - Neon cyan light beneath car
+        // Bright underglow
         const underglowGeometry = new THREE.PlaneGeometry(
-            GAME_CONFIG.CAR_SIZE.width * 0.8,
-            GAME_CONFIG.CAR_SIZE.depth * 0.8
+            GAME_CONFIG.CAR_SIZE.width * 1.2,
+            GAME_CONFIG.CAR_SIZE.depth * 1.2
         );
         const underglowMaterial = new THREE.MeshBasicMaterial({
             color: COLORS.NEON_CYAN,
             transparent: true,
-            opacity: 0.3,
+            opacity: 0.4,
             side: THREE.DoubleSide,
         });
         const underglow = new THREE.Mesh(underglowGeometry, underglowMaterial);
         underglow.rotation.x = -Math.PI / 2;
-        underglow.position.y = 0.05;
+        underglow.position.y = 0.02;
         car.add(underglow);
 
-        // Underglow point light
-        const underglowLight = new THREE.PointLight(COLORS.NEON_CYAN, 0.8, 3);
+        // Strong underglow light
+        const underglowLight = new THREE.PointLight(COLORS.NEON_CYAN, 1.5, 4);
         underglowLight.position.set(0, 0.1, 0);
         car.add(underglowLight);
 
-        // Wheels (cyberpunk with neon rims)
+        // Wheels with bright neon rims
         const wheelGeometry = new THREE.CylinderGeometry(0.2, 0.2, 0.15, 16);
-        const wheelMaterial = new THREE.MeshStandardMaterial({
-            color: 0x0a0a0a,
-            metalness: 0.5,
-            roughness: 0.6,
+        const wheelMaterial = new THREE.MeshBasicMaterial({
+            color: 0x1a1a2e,
         });
 
-        // Rim geometry with neon glow
-        const rimGeometry = new THREE.CylinderGeometry(0.12, 0.12, 0.16, 8);
+        const rimGeometry = new THREE.CylinderGeometry(0.15, 0.15, 0.16, 8);
         const rimMaterial = new THREE.MeshBasicMaterial({
             color: COLORS.NEON_PURPLE,
         });
@@ -935,13 +1049,11 @@ export default function GameCanvas({
         ];
 
         wheelPositions.forEach((pos) => {
-            // Wheel tire
             const wheel = new THREE.Mesh(wheelGeometry, wheelMaterial);
             wheel.rotation.z = Math.PI / 2;
             wheel.position.set(pos.x, 0.2, pos.z);
             car.add(wheel);
 
-            // Wheel rim with neon
             const rim = new THREE.Mesh(rimGeometry, rimMaterial);
             rim.rotation.z = Math.PI / 2;
             rim.position.set(pos.x, 0.2, pos.z);
