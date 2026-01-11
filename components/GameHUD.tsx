@@ -7,12 +7,14 @@ interface GameHUDProps {
 
 export default function GameHUD({ score, distance }: GameHUDProps) {
     return (
-        <div className="hud">
-            <div className="hud-item">
-                SCORE: {score}
+        <div className="hud cyberpunk-hud">
+            <div className="hud-item cyberpunk-panel">
+                <span className="hud-label">CREDITS</span>
+                <span className="hud-value neon-cyan">{score}</span>
             </div>
-            <div className="hud-item">
-                DISTANCE: {distance}m
+            <div className="hud-item cyberpunk-panel">
+                <span className="hud-label">DISTANCE</span>
+                <span className="hud-value neon-pink">{distance}m</span>
             </div>
         </div>
     );

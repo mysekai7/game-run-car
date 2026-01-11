@@ -163,13 +163,27 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 function GameHUD(param) {
     let { score, distance } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "hud",
+        className: "hud cyberpunk-hud",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "hud-item",
+                className: "hud-item cyberpunk-panel",
                 children: [
-                    "SCORE: ",
-                    score
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-label",
+                        children: "CREDITS"
+                    }, void 0, false, {
+                        fileName: "[project]/components/GameHUD.tsx",
+                        lineNumber: 12,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-value neon-cyan",
+                        children: score
+                    }, void 0, false, {
+                        fileName: "[project]/components/GameHUD.tsx",
+                        lineNumber: 13,
+                        columnNumber: 17
+                    }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/GameHUD.tsx",
@@ -177,15 +191,31 @@ function GameHUD(param) {
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "hud-item",
+                className: "hud-item cyberpunk-panel",
                 children: [
-                    "DISTANCE: ",
-                    distance,
-                    "m"
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-label",
+                        children: "DISTANCE"
+                    }, void 0, false, {
+                        fileName: "[project]/components/GameHUD.tsx",
+                        lineNumber: 16,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-value neon-pink",
+                        children: [
+                            distance,
+                            "m"
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/GameHUD.tsx",
+                        lineNumber: 17,
+                        columnNumber: 17
+                    }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/GameHUD.tsx",
-                lineNumber: 14,
+                lineNumber: 15,
                 columnNumber: 13
             }, this)
         ]
@@ -215,29 +245,37 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 function PauseOverlay(param) {
     let { onResume } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "overlay",
+        className: "overlay cyberpunk-overlay scanlines",
         role: "dialog",
         "aria-modal": "true",
         "aria-labelledby": "pause-title",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                 id: "pause-title",
-                className: "overlay-title",
+                className: "cyberpunk-title mb-8",
                 children: "PAUSED"
             }, void 0, false, {
                 fileName: "[project]/components/PauseOverlay.tsx",
                 lineNumber: 10,
                 columnNumber: 13
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                onClick: onResume,
-                className: "btn btn-primary mt-4",
-                "aria-label": "Resume",
-                autoFocus: true,
-                children: "RESUME"
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "text-[var(--color-text-secondary)] mb-6 font-mono tracking-wider",
+                children: "// SYSTEM HALTED //"
             }, void 0, false, {
                 fileName: "[project]/components/PauseOverlay.tsx",
                 lineNumber: 13,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                onClick: onResume,
+                className: "btn btn-cyberpunk mt-4",
+                "aria-label": "Resume",
+                autoFocus: true,
+                children: "[ RESUME ]"
+            }, void 0, false, {
+                fileName: "[project]/components/PauseOverlay.tsx",
+                lineNumber: 16,
                 columnNumber: 13
             }, this)
         ]
@@ -304,106 +342,143 @@ function CrashOverlay(param) {
         setShowSubmit(false);
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "overlay",
+        className: "overlay cyberpunk-overlay scanlines",
         role: "dialog",
         "aria-modal": "true",
         "aria-labelledby": "crash-title",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                 id: "crash-title",
-                className: "overlay-title text-[var(--color-danger)]",
+                className: "cyberpunk-title text-[var(--neon-pink)] mb-4",
+                style: {
+                    textShadow: '0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink)'
+                },
                 children: "CRASHED"
             }, void 0, false, {
                 fileName: "[project]/components/CrashOverlay.tsx",
                 lineNumber: 51,
                 columnNumber: 13
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "text-center mb-6",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "overlay-subtitle",
-                        children: [
-                            "FINAL SCORE: ",
-                            score
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 56,
-                        columnNumber: 17
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-[var(--color-text-secondary)]",
-                        children: [
-                            "DISTANCE: ",
-                            distance,
-                            "m"
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 57,
-                        columnNumber: 17
-                    }, this),
-                    score >= highScore && score > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-[var(--color-primary)] mt-2 font-semibold",
-                        children: "🏆 NEW HIGH SCORE!"
-                    }, void 0, false, {
-                        fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 59,
-                        columnNumber: 21
-                    }, this)
-                ]
-            }, void 0, true, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "text-[var(--color-text-secondary)] mb-6 font-mono tracking-wider text-sm",
+                children: "// SYSTEM FAILURE //"
+            }, void 0, false, {
                 fileName: "[project]/components/CrashOverlay.tsx",
                 lineNumber: 55,
                 columnNumber: 13
             }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "text-center mb-8",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "cyberpunk-panel inline-block mb-4 px-8",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "hud-label",
+                                children: "FINAL SCORE"
+                            }, void 0, false, {
+                                fileName: "[project]/components/CrashOverlay.tsx",
+                                lineNumber: 61,
+                                columnNumber: 21
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "hud-value neon-yellow text-3xl",
+                                children: score
+                            }, void 0, false, {
+                                fileName: "[project]/components/CrashOverlay.tsx",
+                                lineNumber: 62,
+                                columnNumber: 21
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/CrashOverlay.tsx",
+                        lineNumber: 60,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-[var(--color-text-secondary)] font-mono",
+                        children: [
+                            "DISTANCE: ",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "neon-cyan",
+                                children: [
+                                    distance,
+                                    "m"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/CrashOverlay.tsx",
+                                lineNumber: 65,
+                                columnNumber: 31
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/CrashOverlay.tsx",
+                        lineNumber: 64,
+                        columnNumber: 17
+                    }, this),
+                    score >= highScore && score > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "neon-yellow mt-4 font-bold tracking-wider animate-pulse",
+                        children: "★ NEW HIGH SCORE ★"
+                    }, void 0, false, {
+                        fileName: "[project]/components/CrashOverlay.tsx",
+                        lineNumber: 68,
+                        columnNumber: 21
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/CrashOverlay.tsx",
+                lineNumber: 59,
+                columnNumber: 13
+            }, this),
             !showSubmit ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex flex-col gap-3",
+                className: "flex flex-col gap-4",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         onClick: onRetry,
-                        className: "btn btn-primary",
+                        className: "btn btn-cyberpunk",
                         "aria-label": "Retry",
                         autoFocus: true,
-                        children: "RETRY"
+                        children: "[ RETRY ]"
                     }, void 0, false, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 65,
+                        lineNumber: 76,
                         columnNumber: 21
                     }, this),
                     !saved && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         onClick: ()=>setShowSubmit(true),
-                        className: "btn btn-accent",
+                        className: "btn btn-cyberpunk-pink",
                         "aria-label": "Submit Score",
-                        children: "SUBMIT SCORE"
+                        children: "[ SUBMIT SCORE ]"
                     }, void 0, false, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 74,
+                        lineNumber: 85,
                         columnNumber: 25
                     }, this),
                     saved && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-[var(--color-primary)] text-center",
-                        children: "Score saved!"
+                        className: "neon-cyan text-center font-mono",
+                        children: "// SCORE SAVED //"
                     }, void 0, false, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 83,
+                        lineNumber: 94,
                         columnNumber: 25
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/CrashOverlay.tsx",
-                lineNumber: 64,
+                lineNumber: 75,
                 columnNumber: 17
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "modal-content mt-4",
+                className: "cyberpunk-panel p-6 mt-4",
+                style: {
+                    background: 'rgba(10, 10, 26, 0.9)'
+                },
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                        className: "block mb-2 text-[var(--color-text-primary)]",
-                        children: "NAME (max 32 chars)"
+                        className: "block mb-2 text-[var(--color-text-secondary)] font-mono text-sm tracking-wider",
+                        children: "ENTER_NAME (MAX 32 CHARS)"
                     }, void 0, false, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 88,
+                        lineNumber: 99,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -414,55 +489,58 @@ function CrashOverlay(param) {
                             setError(null);
                         },
                         maxLength: 32,
-                        className: "w-full p-3 rounded-lg bg-[var(--color-surface)] text-[var(--color-text-primary)] border-none outline-none focus:ring-2 focus:ring-[var(--color-primary)]",
-                        placeholder: "Enter your name",
+                        className: "w-full p-3 bg-[rgba(0,255,255,0.1)] text-[var(--neon-cyan)] border border-[var(--neon-cyan)] rounded-none font-mono outline-none focus:bg-[rgba(0,255,255,0.2)] focus:shadow-[0_0_20px_rgba(0,255,255,0.3)]",
+                        placeholder: "> _",
                         autoFocus: true
                     }, void 0, false, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 91,
+                        lineNumber: 102,
                         columnNumber: 21
                     }, this),
                     error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "error-message",
-                        children: error
-                    }, void 0, false, {
+                        className: "text-[var(--neon-pink)] text-sm mt-2 font-mono",
+                        children: [
+                            "ERROR: ",
+                            error
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 103,
+                        lineNumber: 114,
                         columnNumber: 31
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex gap-3 mt-4",
+                        className: "flex gap-3 mt-6",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 onClick: handleSubmit,
-                                className: "btn btn-accent flex-1",
+                                className: "btn btn-cyberpunk-pink flex-1",
                                 "aria-label": "Save",
-                                children: "SAVE"
+                                children: "[ SAVE ]"
                             }, void 0, false, {
                                 fileName: "[project]/components/CrashOverlay.tsx",
-                                lineNumber: 106,
+                                lineNumber: 117,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 onClick: ()=>setShowSubmit(false),
-                                className: "btn btn-secondary flex-1",
+                                className: "btn btn-cyberpunk flex-1",
                                 "aria-label": "Cancel",
-                                children: "CANCEL"
+                                children: "[ CANCEL ]"
                             }, void 0, false, {
                                 fileName: "[project]/components/CrashOverlay.tsx",
-                                lineNumber: 109,
+                                lineNumber: 120,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/CrashOverlay.tsx",
-                        lineNumber: 105,
+                        lineNumber: 116,
                         columnNumber: 21
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/CrashOverlay.tsx",
-                lineNumber: 87,
+                lineNumber: 98,
                 columnNumber: 17
             }, this)
         ]
@@ -544,37 +622,44 @@ function GameCanvas(param) {
             const container = containerRef.current;
             const width = container.clientWidth;
             const height = container.clientHeight;
-            // Scene
+            // Scene - Cyberpunk dark theme
             const scene = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Scene"]();
             scene.background = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_TOP);
-            scene.fog = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fog"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_BOTTOM, 30, 80);
+            scene.fog = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FogExp2"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_TOP, 0.015); // Exponential fog for depth
             sceneRef.current = scene;
             // Camera
-            const camera = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PerspectiveCamera"](60, width / height, 0.1, 100);
+            const camera = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PerspectiveCamera"](60, width / height, 0.1, 150);
             camera.position.set(0, 8, -8);
             camera.lookAt(0, 0, 10);
             cameraRef.current = camera;
-            // Renderer
+            // Renderer with cyberpunk post-processing ready
             const renderer = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WebGLRenderer"]({
                 antialias: true
             });
             renderer.setSize(width, height);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ACESFilmicToneMapping"];
+            renderer.toneMappingExposure = 1.2;
             container.appendChild(renderer.domElement);
             rendererRef.current = renderer;
-            // Lighting - Bright daylight
-            const ambientLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AmbientLight"](0xffffff, 0.8);
+            // Cyberpunk lighting - dark with neon accents
+            const ambientLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AmbientLight"](0x1a1a2e, 0.3);
             scene.add(ambientLight);
-            // Sun (directional light)
-            const directionalLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DirectionalLight"](0xffffee, 1.2);
-            directionalLight.position.set(10, 20, -10);
-            directionalLight.castShadow = false; // Disable for performance
-            scene.add(directionalLight);
-            // Hemisphere light for sky ambient
-            const hemisphereLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HemisphereLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_TOP, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].GRASS, 0.4);
+            // Purple/magenta accent light from above
+            const topLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DirectionalLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE, 0.5);
+            topLight.position.set(0, 20, 10);
+            scene.add(topLight);
+            // Cyan accent light from below/front
+            const frontLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DirectionalLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN, 0.4);
+            frontLight.position.set(0, 5, -10);
+            scene.add(frontLight);
+            // Hemisphere light for ambient neon glow
+            const hemisphereLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HemisphereLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN, 0.3);
             scene.add(hemisphereLight);
-            // Create sky gradient and clouds
-            createSkyEnvironment(scene);
+            // Create cyberpunk sky environment
+            createCyberpunkSky(scene);
+            // Create cyberpunk city skyline
+            createCyberpunkSkyline(scene);
             // Create road
             const road = createRoad();
             scene.add(road);
@@ -626,21 +711,35 @@ function GameCanvas(param) {
         // Recursively dispose children
         obj.children.forEach((child)=>disposeObject3D(child));
     }
-    // Create sky environment with clouds
-    function createSkyEnvironment(scene) {
-        // Create sky gradient backdrop (far plane)
-        const skyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](200, 100);
+    // Create cyberpunk sky with gradient and neon horizon
+    function createCyberpunkSky(scene) {
+        // Create sky gradient backdrop
+        const skyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](300, 150);
         const skyCanvas = document.createElement('canvas');
-        skyCanvas.width = 256;
-        skyCanvas.height = 256;
+        skyCanvas.width = 512;
+        skyCanvas.height = 512;
         const skyCtx = skyCanvas.getContext('2d');
         if (skyCtx) {
-            const gradient = skyCtx.createLinearGradient(0, 0, 0, 256);
-            gradient.addColorStop(0, '#87CEEB'); // Sky blue top
-            gradient.addColorStop(0.6, '#B0E0E6'); // Powder blue middle
-            gradient.addColorStop(1, '#E0F6FF'); // Light blue horizon
+            // Cyberpunk gradient: dark top to purple/pink horizon
+            const gradient = skyCtx.createLinearGradient(0, 0, 0, 512);
+            gradient.addColorStop(0, '#0a0a1a'); // Dark top
+            gradient.addColorStop(0.4, '#1a0a2e'); // Dark purple
+            gradient.addColorStop(0.7, '#2d1b4e'); // Purple
+            gradient.addColorStop(0.85, '#4a1a6b'); // Bright purple
+            gradient.addColorStop(0.95, '#ff00ff'); // Neon magenta horizon glow
+            gradient.addColorStop(1, '#00ffff'); // Cyan at bottom
             skyCtx.fillStyle = gradient;
-            skyCtx.fillRect(0, 0, 256, 256);
+            skyCtx.fillRect(0, 0, 512, 512);
+            // Add some "stars" (small dots)
+            skyCtx.fillStyle = '#ffffff';
+            for(let i = 0; i < 100; i++){
+                const x = Math.random() * 512;
+                const y = Math.random() * 300; // Only in upper part
+                const size = Math.random() * 2;
+                skyCtx.beginPath();
+                skyCtx.arc(x, y, size, 0, Math.PI * 2);
+                skyCtx.fill();
+            }
         }
         const skyTexture = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CanvasTexture"](skyCanvas);
         const skyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
@@ -648,82 +747,173 @@ function GameCanvas(param) {
             side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
         });
         const skyBackdrop = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](skyGeometry, skyMaterial);
-        skyBackdrop.position.set(0, 20, 50);
+        skyBackdrop.position.set(0, 30, 80);
         scene.add(skyBackdrop);
-        // Create clouds distributed along the road length for scrolling
-        const clouds = [];
-        for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 20; z += 12){
-            // Create 2-3 clouds per row at different x positions
+        // Add neon "clouds" (floating geometric shapes)
+        const neonClouds = [];
+        for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 30; z += 15){
             const cloudConfigs = [
                 {
-                    x: -15 + Math.random() * 5,
-                    y: 22 + Math.random() * 8,
-                    scale: 0.8 + Math.random() * 0.5
+                    x: -20 + Math.random() * 8,
+                    y: 18 + Math.random() * 10,
+                    scale: 0.5 + Math.random() * 0.5
                 },
                 {
-                    x: 10 + Math.random() * 8,
-                    y: 24 + Math.random() * 6,
-                    scale: 0.7 + Math.random() * 0.6
+                    x: 15 + Math.random() * 8,
+                    y: 20 + Math.random() * 8,
+                    scale: 0.4 + Math.random() * 0.6
                 }
             ];
             cloudConfigs.forEach((config)=>{
-                const cloud = createCloud();
-                cloud.position.set(config.x, config.y, z + Math.random() * 10);
-                cloud.scale.setScalar(config.scale);
-                scene.add(cloud);
-                clouds.push(cloud);
+                const neonCloud = createNeonCloud();
+                neonCloud.position.set(config.x, config.y, z + Math.random() * 10);
+                neonCloud.scale.setScalar(config.scale);
+                scene.add(neonCloud);
+                neonClouds.push(neonCloud);
             });
         }
-        cloudsRef.current = clouds;
+        cloudsRef.current = neonClouds;
     }
-    // Create a simple stylized cloud
-    function createCloud() {
+    // Create neon geometric cloud (cyberpunk style)
+    function createNeonCloud() {
         const cloud = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
-        const cloudMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].CLOUD,
+        // Use geometric shapes with neon glow effect
+        const colors = [
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE,
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK,
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
+        ];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        // Main shape - stretched box or diamond
+        const shapeType = Math.random();
+        let geometry;
+        if (shapeType < 0.5) {
+            // Elongated box
+            geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](3, 0.3, 0.3);
+        } else {
+            // Diamond/octahedron
+            geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OctahedronGeometry"](0.8, 0);
+        }
+        const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: color,
             transparent: true,
-            opacity: 0.9
+            opacity: 0.3
         });
-        // Create cloud puffs (overlapping spheres)
-        const puffPositions = [
+        const shape = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
+        cloud.add(shape);
+        // Add glowing edge lines
+        const edgeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["EdgesGeometry"](geometry);
+        const edgeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LineBasicMaterial"]({
+            color: color,
+            transparent: true,
+            opacity: 0.8
+        });
+        const edges = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LineSegments"](edgeGeometry, edgeMaterial);
+        cloud.add(edges);
+        return cloud;
+    }
+    // Create cyberpunk city skyline
+    function createCyberpunkSkyline(scene) {
+        const buildings = [];
+        const sides = [
+            -25,
+            25
+        ]; // Left and right sides
+        for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 40; z += 4){
+            sides.forEach((sideX, sideIndex)=>{
+                const building = createCyberpunkBuilding();
+                const offsetX = (Math.random() - 0.5) * 8;
+                building.position.set(sideX + offsetX, 0, z + Math.random() * 3);
+                scene.add(building);
+                buildings.push(building);
+            });
+        }
+    // Store buildings for scrolling (optional - they can be static for performance)
+    // buildingsRef.current = buildings;
+    }
+    // Create a single cyberpunk building
+    function createCyberpunkBuilding() {
+        const building = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Random building dimensions
+        const width = 2 + Math.random() * 4;
+        const depth = 2 + Math.random() * 3;
+        const height = 8 + Math.random() * 25;
+        // Main building body
+        const bodyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](width, height, depth);
+        const bodyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].BUILDING_DARK,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const body = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bodyGeometry, bodyMaterial);
+        body.position.y = height / 2;
+        building.add(body);
+        // Add glowing windows
+        const windowColors = [
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK,
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE,
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW
+        ];
+        const windowRows = Math.floor(height / 2);
+        const windowCols = Math.floor(width / 0.8);
+        for(let row = 1; row < windowRows; row++){
+            for(let col = 0; col < windowCols; col++){
+                if (Math.random() > 0.4) {
+                    const windowGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](0.3, 0.5);
+                    const windowColor = windowColors[Math.floor(Math.random() * windowColors.length)];
+                    const windowMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                        color: windowColor,
+                        transparent: true,
+                        opacity: 0.6 + Math.random() * 0.4
+                    });
+                    const windowMesh = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](windowGeometry, windowMaterial);
+                    windowMesh.position.set(-width / 2 + 0.5 + col * 0.8, row * 2, depth / 2 + 0.01);
+                    building.add(windowMesh);
+                }
+            }
+        }
+        // Add neon accent lines on building edges
+        const accentPositions = [
             {
-                x: 0,
-                y: 0,
-                z: 0,
-                scale: 1
+                x: -width / 2,
+                z: depth / 2
             },
             {
-                x: 0.8,
-                y: 0.1,
-                z: 0,
-                scale: 0.8
-            },
-            {
-                x: -0.8,
-                y: 0.1,
-                z: 0,
-                scale: 0.8
-            },
-            {
-                x: 0.4,
-                y: 0.3,
-                z: 0,
-                scale: 0.6
-            },
-            {
-                x: -0.4,
-                y: 0.3,
-                z: 0,
-                scale: 0.6
+                x: width / 2,
+                z: depth / 2
             }
         ];
-        puffPositions.forEach((pos)=>{
-            const puffGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SphereGeometry"](1.5 * pos.scale, 8, 8);
-            const puff = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](puffGeometry, cloudMaterial);
-            puff.position.set(pos.x, pos.y, pos.z);
-            cloud.add(puff);
+        accentPositions.forEach((pos)=>{
+            const lineGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.05, height, 0.05);
+            const lineMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: Math.random() > 0.5 ? __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN : __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK,
+                transparent: true,
+                opacity: 0.8
+            });
+            const line = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lineGeometry, lineMaterial);
+            line.position.set(pos.x, height / 2, pos.z);
+            building.add(line);
         });
-        return cloud;
+        // Rooftop antenna or structure
+        if (Math.random() > 0.5) {
+            const antennaGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.05, 0.05, 3, 6);
+            const antennaMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
+            });
+            const antenna = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](antennaGeometry, antennaMaterial);
+            antenna.position.y = height + 1.5;
+            building.add(antenna);
+            // Blinking light on top
+            const lightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SphereGeometry"](0.15, 8, 8);
+            const lightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
+            });
+            const light = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lightGeometry, lightMaterial);
+            light.position.y = height + 3;
+            building.add(light);
+        }
+        return building;
     }
     // Create road with lanes
     function createRoad() {
@@ -1098,31 +1288,58 @@ function GameCanvas(param) {
         crosswalk.position.z = baseZ;
         return crosswalk;
     }
-    // Create player car
+    // Create player car - Cyberpunk style with neon accents
     function createCar() {
         const car = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
-        // Car body
+        // Car body - dark metallic with neon accents
         const bodyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.depth);
         const bodyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].CAR,
-            metalness: 0.6,
-            roughness: 0.4
+            color: 0x0a0a15,
+            metalness: 0.9,
+            roughness: 0.1
         });
         const body = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bodyGeometry, bodyMaterial);
         body.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height / 2;
         car.add(body);
+        // Neon body edge lines (cyan)
+        const edgePositions = [
+            {
+                x: -__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width / 2,
+                y: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height / 2,
+                z: 0
+            },
+            {
+                x: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width / 2,
+                y: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height / 2,
+                z: 0
+            }
+        ];
+        edgePositions.forEach((pos)=>{
+            const edgeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.03, 0.03, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.depth);
+            const edgeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
+            });
+            const edge = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](edgeGeometry, edgeMaterial);
+            edge.position.set(pos.x, pos.y, pos.z);
+            car.add(edge);
+        });
         // Car roof (smaller box on top)
         const roofGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width * 0.7, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height * 0.6, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.depth * 0.5);
-        const roof = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](roofGeometry, bodyMaterial);
+        const roofMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x0a0a15,
+            metalness: 0.9,
+            roughness: 0.1
+        });
+        const roof = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](roofGeometry, roofMaterial);
         roof.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height + 0.15;
         roof.position.z = -0.2;
         car.add(roof);
-        // Windshield (front)
+        // Windshield (front) - Cyberpunk tinted
         const windshieldGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width * 0.68, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height * 0.5, 0.05);
         const glassMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: 0x88ccff,
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
             transparent: true,
-            opacity: 0.4,
+            opacity: 0.3,
             metalness: 0.9,
             roughness: 0.1
         });
@@ -1135,55 +1352,92 @@ function GameCanvas(param) {
         rearWindow.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height + 0.1;
         rearWindow.position.z = -0.7;
         car.add(rearWindow);
-        // Headlights (front)
-        const headlightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.15, 0.1);
+        // Headlights (front) - Neon cyan
+        const headlightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.2, 0.1, 0.1);
         const headlightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-            color: 0xffffee
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
         });
         const leftHeadlight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](headlightGeometry, headlightMaterial);
-        leftHeadlight.position.set(-0.45, 0.35, 1.05);
+        leftHeadlight.position.set(-0.4, 0.35, 1.05);
         car.add(leftHeadlight);
         const rightHeadlight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](headlightGeometry, headlightMaterial);
-        rightHeadlight.position.set(0.45, 0.35, 1.05);
+        rightHeadlight.position.set(0.4, 0.35, 1.05);
         car.add(rightHeadlight);
-        // Taillights (rear)
-        const taillightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.15, 0.08);
+        // Add headlight glow
+        const headlightGlow = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN, 0.5, 3);
+        headlightGlow.position.set(0, 0.35, 1.2);
+        car.add(headlightGlow);
+        // Taillights (rear) - Neon magenta
+        const taillightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.2, 0.1, 0.08);
         const taillightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-            color: 0xff0000
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
         });
         const leftTaillight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](taillightGeometry, taillightMaterial);
-        leftTaillight.position.set(-0.45, 0.35, -1.04);
+        leftTaillight.position.set(-0.4, 0.35, -1.04);
         car.add(leftTaillight);
         const rightTaillight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](taillightGeometry, taillightMaterial);
-        rightTaillight.position.set(0.45, 0.35, -1.04);
+        rightTaillight.position.set(0.4, 0.35, -1.04);
         car.add(rightTaillight);
-        // Front bumper
+        // Add taillight glow
+        const taillightGlow = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK, 0.3, 2);
+        taillightGlow.position.set(0, 0.35, -1.2);
+        car.add(taillightGlow);
+        // Front bumper with neon strip
         const bumperGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width + 0.1, 0.15, 0.2);
         const bumperMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: 0x333333,
-            metalness: 0.7,
-            roughness: 0.3
+            color: 0x0a0a15,
+            metalness: 0.8,
+            roughness: 0.2
         });
         const frontBumper = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bumperGeometry, bumperMaterial);
         frontBumper.position.set(0, 0.15, 1.1);
         car.add(frontBumper);
+        // Front neon strip
+        const frontNeonGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width, 0.05, 0.05);
+        const frontNeonMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
+        });
+        const frontNeon = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](frontNeonGeometry, frontNeonMaterial);
+        frontNeon.position.set(0, 0.08, 1.15);
+        car.add(frontNeon);
         // Rear bumper
         const rearBumper = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bumperGeometry, bumperMaterial);
         rearBumper.position.set(0, 0.15, -1.1);
         car.add(rearBumper);
-        // Wheels (improved with rims)
+        // Rear neon strip
+        const rearNeonMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
+        });
+        const rearNeon = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](frontNeonGeometry, rearNeonMaterial);
+        rearNeon.position.set(0, 0.08, -1.15);
+        car.add(rearNeon);
+        // Underglow - Neon cyan light beneath car
+        const underglowGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width * 0.8, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.depth * 0.8);
+        const underglowMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
+            transparent: true,
+            opacity: 0.3,
+            side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+        });
+        const underglow = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](underglowGeometry, underglowMaterial);
+        underglow.rotation.x = -Math.PI / 2;
+        underglow.position.y = 0.05;
+        car.add(underglow);
+        // Underglow point light
+        const underglowLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN, 0.8, 3);
+        underglowLight.position.set(0, 0.1, 0);
+        car.add(underglowLight);
+        // Wheels (cyberpunk with neon rims)
         const wheelGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.2, 0.2, 0.15, 16);
         const wheelMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: 0x222222,
-            metalness: 0.3,
-            roughness: 0.8
+            color: 0x0a0a0a,
+            metalness: 0.5,
+            roughness: 0.6
         });
-        // Rim geometry
+        // Rim geometry with neon glow
         const rimGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.12, 0.12, 0.16, 8);
-        const rimMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: 0xcccccc,
-            metalness: 0.9,
-            roughness: 0.2
+        const rimMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE
         });
         const wheelPositions = [
             {
@@ -1209,7 +1463,7 @@ function GameCanvas(param) {
             wheel.rotation.z = Math.PI / 2;
             wheel.position.set(pos.x, 0.2, pos.z);
             car.add(wheel);
-            // Wheel rim
+            // Wheel rim with neon
             const rim = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](rimGeometry, rimMaterial);
             rim.rotation.z = Math.PI / 2;
             rim.position.set(pos.x, 0.2, pos.z);
@@ -1217,17 +1471,17 @@ function GameCanvas(param) {
         });
         return car;
     }
-    // Create obstacle
+    // Create obstacle - Cyberpunk style
     function createObstacle(lane) {
         const obstacle = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
         const obstacleType = Math.random();
         if (obstacleType < 0.4) {
-            // Static car obstacle (improved)
+            // Cyberpunk car obstacle - dark with neon accents
             const bodyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](1.2, 0.7, 2);
             const bodyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].OBSTACLE_CAR,
-                metalness: 0.5,
-                roughness: 0.5
+                color: 0x0a0a15,
+                metalness: 0.8,
+                roughness: 0.2
             });
             const body = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bodyGeometry, bodyMaterial);
             body.position.y = 0.35;
@@ -1238,10 +1492,23 @@ function GameCanvas(param) {
             roof.position.y = 0.75;
             roof.position.z = -0.2;
             obstacle.add(roof);
-            // Windows (transparent)
+            // Neon edge lines on body
+            const neonEdgeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.02, 0.02, 2);
+            const neonEdgeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE
+            });
+            [
+                -0.6,
+                0.6
+            ].forEach((x)=>{
+                const edge = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](neonEdgeGeometry, neonEdgeMaterial);
+                edge.position.set(x, 0.35, 0);
+                obstacle.add(edge);
+            });
+            // Windows (neon tinted)
             const windowGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.88, 0.35, 0.05);
             const windowMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: 0x88ccff,
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE,
                 transparent: true,
                 opacity: 0.3
             });
@@ -1249,10 +1516,27 @@ function GameCanvas(param) {
             rearWindow.position.y = 0.75;
             rearWindow.position.z = -0.72;
             obstacle.add(rearWindow);
-            // Simple wheels
+            // Neon taillights
+            const taillightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.08, 0.05);
+            const taillightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
+            });
+            [
+                -0.4,
+                0.4
+            ].forEach((x)=>{
+                const taillight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](taillightGeometry, taillightMaterial);
+                taillight.position.set(x, 0.35, -1.02);
+                obstacle.add(taillight);
+            });
+            // Wheels with neon rims
             const wheelGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.18, 0.18, 0.12, 8);
             const wheelMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: 0x222222
+                color: 0x0a0a0a
+            });
+            const rimGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.1, 0.1, 0.13, 8);
+            const rimMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
             });
             const wheelPositions = [
                 {
@@ -1277,46 +1561,72 @@ function GameCanvas(param) {
                 wheel.rotation.z = Math.PI / 2;
                 wheel.position.set(pos.x, 0.18, pos.z);
                 obstacle.add(wheel);
+                const rim = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](rimGeometry, rimMaterial);
+                rim.rotation.z = Math.PI / 2;
+                rim.position.set(pos.x, 0.18, pos.z);
+                obstacle.add(rim);
             });
+            // Add point light for glow
+            const glowLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PURPLE, 0.3, 2);
+            glowLight.position.set(0, 0.5, 0);
+            obstacle.add(glowLight);
         } else if (obstacleType < 0.7) {
-            // Traffic cone (improved with stripes)
+            // Holographic traffic cone - neon magenta with glow
             const coneGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ConeGeometry"](0.35, 0.9, 8);
-            const coneMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].OBSTACLE_CONE
+            const coneMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK,
+                transparent: true,
+                opacity: 0.8
             });
             const cone = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](coneGeometry, coneMaterial);
             cone.position.y = 0.45;
             obstacle.add(cone);
-            // White stripes on cone
-            const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["RingGeometry"](0.25, 0.3, 8);
-            const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-                color: 0xffffff,
-                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            // Wireframe overlay for holographic effect
+            const wireframeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ConeGeometry"](0.36, 0.91, 8);
+            const wireframeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
+                wireframe: true
+            });
+            const wireframe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](wireframeGeometry, wireframeMaterial);
+            wireframe.position.y = 0.45;
+            obstacle.add(wireframe);
+            // Neon ring stripes
+            const ringGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](0.25, 0.03, 8, 16);
+            const ringMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
             });
             [
                 0.3,
                 0.6
             ].forEach((yPos)=>{
-                const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
-                stripe.rotation.x = Math.PI / 2;
-                stripe.position.y = yPos;
-                obstacle.add(stripe);
+                const ring = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](ringGeometry, ringMaterial);
+                ring.rotation.x = Math.PI / 2;
+                ring.position.y = yPos;
+                obstacle.add(ring);
             });
-            // Cone base
-            const baseGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.4, 0.4, 0.05, 8);
-            const baseMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: 0x222222
+            // Glowing base
+            const baseGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.4, 0.4, 0.08, 8);
+            const baseMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK,
+                transparent: true,
+                opacity: 0.6
             });
             const base = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](baseGeometry, baseMaterial);
-            base.position.y = 0.025;
+            base.position.y = 0.04;
             obstacle.add(base);
+            // Point light for glow
+            const glowLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK, 0.5, 2);
+            glowLight.position.set(0, 0.5, 0);
+            obstacle.add(glowLight);
         } else {
-            // Barrier/roadblock
+            // Neon barrier/roadblock - holographic style
             const barrierGroup = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
-            // Support posts
+            // Support posts with neon glow
             const postGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.1, 0.8, 0.1);
             const postMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: 0xcccccc
+                color: 0x0a0a15,
+                metalness: 0.8,
+                roughness: 0.2
             });
             const leftPost = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
             leftPost.position.set(-0.5, 0.4, 0);
@@ -1324,70 +1634,120 @@ function GameCanvas(param) {
             const rightPost = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
             rightPost.position.set(0.5, 0.4, 0);
             barrierGroup.add(rightPost);
-            // Striped bar
+            // Neon accent on posts
+            const postNeonGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.02, 0.8, 0.02);
+            const postNeonMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN
+            });
+            [
+                -0.5,
+                0.5
+            ].forEach((x)=>{
+                const neon = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postNeonGeometry, postNeonMaterial);
+                neon.position.set(x, 0.4, 0.06);
+                barrierGroup.add(neon);
+            });
+            // Holographic bar - glowing
             const barGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](1.1, 0.15, 0.15);
-            const barMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: 0xff6b35
+            const barMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_ORANGE,
+                transparent: true,
+                opacity: 0.8
             });
             const bar = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](barGeometry, barMaterial);
             bar.position.y = 0.5;
             barrierGroup.add(bar);
-            // White stripes on bar
+            // Alternating neon stripes
             for(let i = 0; i < 3; i++){
                 const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.16, 0.16);
                 const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-                    color: 0xffffff
+                    color: i % 2 === 0 ? __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN : __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_PINK
                 });
                 const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
                 stripe.position.set(-0.4 + i * 0.4, 0.5, 0);
                 barrierGroup.add(stripe);
             }
+            // Warning light on top
+            const warningGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SphereGeometry"](0.08, 8, 8);
+            const warningMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW
+            });
+            const warning = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](warningGeometry, warningMaterial);
+            warning.position.set(0, 0.65, 0);
+            barrierGroup.add(warning);
+            // Point light for glow
+            const glowLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_ORANGE, 0.4, 2);
+            glowLight.position.set(0, 0.5, 0);
+            barrierGroup.add(glowLight);
             obstacle.add(barrierGroup);
         }
         obstacle.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
         obstacle.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].SPAWN_DISTANCE;
         return obstacle;
     }
-    // Create coin
+    // Create coin - Cyberpunk holographic style
     function createCoin(lane) {
         const coinGroup = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
-        // Main coin ring (Torus)
-        const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.25, 12, 24);
-        const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].COIN,
-            metalness: 1.0,
-            roughness: 0.1,
-            emissive: 0xffaa00,
-            emissiveIntensity: 0.3
+        // Main coin ring (Torus) - Neon yellow with glow
+        const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.2, 12, 24);
+        const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW,
+            transparent: true,
+            opacity: 0.9
         });
         const coinRing = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
         coinGroup.add(coinRing);
-        // Inner star decoration
-        const starShape = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Shape"]();
-        const starPoints = 5;
-        const outerRadius = 0.3;
-        const innerRadius = 0.15;
-        for(let i = 0; i < starPoints * 2; i++){
-            const angle = i * Math.PI / starPoints;
-            const radius = i % 2 === 0 ? outerRadius : innerRadius;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-            if (i === 0) {
-                starShape.moveTo(x, y);
-            } else {
-                starShape.lineTo(x, y);
-            }
-        }
-        starShape.closePath();
-        const starGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ShapeGeometry"](starShape);
-        const starMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-            color: 0xffd700,
-            side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+        // Inner wireframe ring for holographic effect
+        const innerRingGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.7, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.1, 8, 16);
+        const innerRingMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
+            wireframe: true
         });
-        const star = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](starGeometry, starMaterial);
-        coinGroup.add(star);
+        const innerRing = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](innerRingGeometry, innerRingMaterial);
+        coinGroup.add(innerRing);
+        // Outer glow ring
+        const glowRingGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 1.2, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.05, 8, 24);
+        const glowRingMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW,
+            transparent: true,
+            opacity: 0.4
+        });
+        const glowRing = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](glowRingGeometry, glowRingMaterial);
+        coinGroup.add(glowRing);
+        // Inner digital symbol (instead of star) - credit symbol
+        const symbolShape = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Shape"]();
+        // Create a simple "C" shape for credits/crypto
+        const r = 0.25;
+        symbolShape.moveTo(r * 0.8, r * 0.6);
+        symbolShape.quadraticCurveTo(r, 0, r * 0.8, -r * 0.6);
+        symbolShape.quadraticCurveTo(0, -r, -r * 0.8, -r * 0.6);
+        symbolShape.quadraticCurveTo(-r, 0, -r * 0.8, r * 0.6);
+        symbolShape.quadraticCurveTo(0, r, r * 0.8, r * 0.6);
+        const symbolGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ShapeGeometry"](symbolShape);
+        const symbolMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_CYAN,
+            side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"],
+            transparent: true,
+            opacity: 0.8
+        });
+        const symbol = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](symbolGeometry, symbolMaterial);
+        coinGroup.add(symbol);
+        // Add horizontal scan line effect
+        for(let i = -2; i <= 2; i++){
+            const lineGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](0.6, 0.02);
+            const lineMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW,
+                transparent: true,
+                opacity: 0.3,
+                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            });
+            const line = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lineGeometry, lineMaterial);
+            line.position.y = i * 0.12;
+            line.position.z = 0.01;
+            coinGroup.add(line);
+        }
         // Add point light for glow effect
-        const pointLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](0xffd700, 0.5, 3);
+        const pointLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].NEON_YELLOW, 0.8, 4);
         pointLight.position.set(0, 0, 0);
         coinGroup.add(pointLight);
         coinGroup.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
@@ -1789,14 +2149,14 @@ function GameCanvas(param) {
         onResume
     ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "canvas-container",
+        className: "canvas-container scanlines",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 ref: containerRef,
                 className: "w-full h-full"
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1310,
+                lineNumber: 1624,
                 columnNumber: 13
             }, this),
             gameState !== "crashed" && countdown === null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$GameHUD$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1804,29 +2164,39 @@ function GameCanvas(param) {
                 distance: internalDistance
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1314,
+                lineNumber: 1628,
                 columnNumber: 17
             }, this),
             countdown !== null && countdown > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "overlay",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "countdown",
-                    children: countdown
-                }, void 0, false, {
-                    fileName: "[project]/components/GameCanvas.tsx",
-                    lineNumber: 1320,
-                    columnNumber: 21
-                }, this)
-            }, void 0, false, {
+                className: "overlay cyberpunk-overlay",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "cyberpunk-countdown",
+                        children: countdown
+                    }, void 0, false, {
+                        fileName: "[project]/components/GameCanvas.tsx",
+                        lineNumber: 1634,
+                        columnNumber: 21
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-[var(--neon-pink)] font-mono text-sm mt-4 tracking-wider animate-pulse",
+                        children: "// INITIALIZING //"
+                    }, void 0, false, {
+                        fileName: "[project]/components/GameCanvas.tsx",
+                        lineNumber: 1635,
+                        columnNumber: 21
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1319,
+                lineNumber: 1633,
                 columnNumber: 17
             }, this),
             gameState === "paused" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$PauseOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 onResume: onResume
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1325,
+                lineNumber: 1642,
                 columnNumber: 40
             }, this),
             gameState === "crashed" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$CrashOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1835,13 +2205,13 @@ function GameCanvas(param) {
                 onRetry: onRetry
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1329,
+                lineNumber: 1646,
                 columnNumber: 17
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/GameCanvas.tsx",
-        lineNumber: 1309,
+        lineNumber: 1623,
         columnNumber: 9
     }, this);
 }

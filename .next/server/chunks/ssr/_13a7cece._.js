@@ -53,21 +53,39 @@ const GAME_CONFIG = {
     DESPAWN_DISTANCE: -10
 };
 const COLORS = {
-    CAR: 0xef4444,
-    ROAD: 0x4a4a4a,
-    LANE_DIVIDER: 0xffffff,
-    COIN: 0xffd700,
-    OBSTACLE_CONE: 0xff6b35,
-    OBSTACLE_CAR: 0x3b82f6,
-    BACKGROUND: 0x87ceeb,
-    // Day scene environment colors
-    SKY_TOP: 0x87ceeb,
-    SKY_BOTTOM: 0xe0f6ff,
-    GRASS: 0x7ec850,
-    TREE_TRUNK: 0x8b4513,
-    TREE_LEAVES: 0x2d5016,
-    CLOUD: 0xffffff,
-    ROAD_EDGE: 0xffeb3b
+    // Main elements
+    CAR: 0x00ffff,
+    CAR_ACCENT: 0xff00ff,
+    ROAD: 0x0a0a0f,
+    LANE_DIVIDER: 0x00ffff,
+    COIN: 0xffff00,
+    OBSTACLE_CONE: 0xff00ff,
+    OBSTACLE_CAR: 0x9d00ff,
+    BACKGROUND: 0x0a0a1a,
+    // Cyberpunk environment colors
+    SKY_TOP: 0x0a0a1a,
+    SKY_MIDDLE: 0x1a0a2e,
+    SKY_BOTTOM: 0x2d1b4e,
+    GROUND: 0x0a0a0f,
+    NEON_PINK: 0xff00ff,
+    NEON_CYAN: 0x00ffff,
+    NEON_PURPLE: 0x9d00ff,
+    NEON_BLUE: 0x0080ff,
+    NEON_GREEN: 0x00ff00,
+    NEON_YELLOW: 0xffff00,
+    NEON_ORANGE: 0xff6600,
+    // Building colors
+    BUILDING_DARK: 0x0a0a15,
+    BUILDING_ACCENT: 0x1a1a2e,
+    WINDOW_GLOW: 0x00ffff,
+    // Road elements
+    ROAD_EDGE: 0xff00ff,
+    ROAD_CENTER: 0x00ffff,
+    // Legacy (for compatibility)
+    GRASS: 0x0a0a0f,
+    TREE_TRUNK: 0x1a1a2e,
+    TREE_LEAVES: 0x00ff00,
+    CLOUD: 0x1a0a2e
 };
 const STORAGE_KEYS = {
     SETTINGS: "play-run-car-settings",
@@ -142,22 +160,43 @@ function StartScreen({ onPlay, onSettings, onHowToPlay }) {
         setHighScore((0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$storage$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getHighScore"])());
     }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "start-screen",
+        className: "start-screen scanlines relative",
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "absolute inset-0 opacity-10",
+                style: {
+                    backgroundImage: `
+                    linear-gradient(var(--neon-cyan) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--neon-cyan) 1px, transparent 1px)
+                `,
+                    backgroundSize: '50px 50px',
+                    animation: 'grid-move 20s linear infinite'
+                }
+            }, void 0, false, {
+                fileName: "[project]/components/StartScreen.tsx",
+                lineNumber: 26,
+                columnNumber: 13
+            }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                 onClick: onSettings,
-                className: "absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-[var(--color-surface)] hover:bg-[var(--color-surface-light)] hover:bg-opacity-20 transition-colors",
+                className: "absolute top-4 right-4 w-12 h-12 flex items-center justify-center border-2 border-[var(--neon-cyan)] bg-[rgba(0,255,255,0.1)] hover:bg-[rgba(0,255,255,0.3)] transition-all hover:shadow-[0_0_20px_rgba(0,255,255,0.5)]",
                 "aria-label": "Settings",
+                style: {
+                    clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))'
+                },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                     xmlns: "http://www.w3.org/2000/svg",
                     width: "20",
                     height: "20",
                     viewBox: "0 0 24 24",
                     fill: "none",
-                    stroke: "currentColor",
+                    stroke: "var(--neon-cyan)",
                     strokeWidth: "2",
                     strokeLinecap: "round",
                     strokeLinejoin: "round",
+                    style: {
+                        filter: 'drop-shadow(0 0 4px var(--neon-cyan))'
+                    },
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
                             cx: "12",
@@ -165,80 +204,150 @@ function StartScreen({ onPlay, onSettings, onHowToPlay }) {
                             r: "3"
                         }, void 0, false, {
                             fileName: "[project]/components/StartScreen.tsx",
-                            lineNumber: 42,
+                            lineNumber: 54,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                             d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
                         }, void 0, false, {
                             fileName: "[project]/components/StartScreen.tsx",
-                            lineNumber: 43,
+                            lineNumber: 55,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/StartScreen.tsx",
-                    lineNumber: 31,
+                    lineNumber: 42,
                     columnNumber: 17
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 26,
+                lineNumber: 36,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                className: "game-title",
-                children: "PLAY RUN CAR"
+                className: "cyberpunk-title mb-2",
+                children: "NEON RACER"
             }, void 0, false, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 48,
+                lineNumber: 60,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "high-score",
+                className: "text-[var(--neon-pink)] font-mono text-sm tracking-[0.3em] mb-8",
+                style: {
+                    textShadow: '0 0 10px var(--neon-pink)'
+                },
+                children: "// CYBERPUNK EDITION //"
+            }, void 0, false, {
+                fileName: "[project]/components/StartScreen.tsx",
+                lineNumber: 61,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "cyberpunk-panel mb-8 px-6",
                 children: [
-                    "LOCAL HIGH SCORE: ",
-                    highScore
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-label",
+                        children: "HIGH SCORE"
+                    }, void 0, false, {
+                        fileName: "[project]/components/StartScreen.tsx",
+                        lineNumber: 67,
+                        columnNumber: 17
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "hud-value neon-yellow",
+                        children: highScore
+                    }, void 0, false, {
+                        fileName: "[project]/components/StartScreen.tsx",
+                        lineNumber: 68,
+                        columnNumber: 17
+                    }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 51,
+                lineNumber: 66,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                 onClick: onPlay,
-                className: "btn btn-primary",
+                className: "btn btn-cyberpunk mb-4 min-w-[200px]",
                 "aria-label": "Play",
-                children: "PLAY"
+                children: "[ JACK IN ]"
             }, void 0, false, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 54,
+                lineNumber: 72,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                 onClick: onHowToPlay,
-                className: "btn btn-secondary",
+                className: "btn btn-cyberpunk-pink mb-8 min-w-[200px]",
                 "aria-label": "How to Play",
-                children: "HOW TO PLAY"
+                children: "[ TUTORIAL ]"
             }, void 0, false, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 59,
+                lineNumber: 77,
                 columnNumber: 13
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "controls-hint",
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "text-[var(--color-text-secondary)] font-mono text-xs tracking-wider",
                 children: [
-                    "Use ← → or swipe to steer.",
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "mb-1",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "neon-cyan",
+                                children: "←"
+                            }, void 0, false, {
+                                fileName: "[project]/components/StartScreen.tsx",
+                                lineNumber: 88,
+                                columnNumber: 21
+                            }, this),
+                            " ",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "neon-pink",
+                                children: "→"
+                            }, void 0, false, {
+                                fileName: "[project]/components/StartScreen.tsx",
+                                lineNumber: 88,
+                                columnNumber: 58
+                            }, this),
+                            " OR SWIPE TO STEER"
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/components/StartScreen.tsx",
-                        lineNumber: 70,
+                        lineNumber: 87,
                         columnNumber: 17
                     }, this),
-                    "Space to pause."
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "neon-cyan",
+                                children: "[SPACE]"
+                            }, void 0, false, {
+                                fileName: "[project]/components/StartScreen.tsx",
+                                lineNumber: 91,
+                                columnNumber: 21
+                            }, this),
+                            " TO PAUSE"
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/StartScreen.tsx",
+                        lineNumber: 90,
+                        columnNumber: 17
+                    }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/StartScreen.tsx",
-                lineNumber: 68,
+                lineNumber: 86,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "absolute bottom-4 text-[var(--color-text-secondary)] font-mono text-xs opacity-50",
+                children: "v2.0.77 // NIGHT_CITY_BUILD"
+            }, void 0, false, {
+                fileName: "[project]/components/StartScreen.tsx",
+                lineNumber: 96,
                 columnNumber: 13
             }, this)
         ]
@@ -287,84 +396,110 @@ function SettingsModal({ onClose }) {
             }));
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "modal-backdrop",
+        className: "modal-backdrop cyberpunk-overlay scanlines",
         onClick: onClose,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "modal-content",
+            className: "cyberpunk-panel p-6 min-w-[320px]",
             onClick: (e)=>e.stopPropagation(),
             role: "dialog",
             "aria-modal": "true",
             "aria-labelledby": "settings-title",
+            style: {
+                background: 'rgba(10, 10, 26, 0.95)'
+            },
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                     id: "settings-title",
-                    className: "modal-title",
-                    children: "SETTINGS"
+                    className: "text-2xl font-bold mb-6 neon-cyan font-mono tracking-wider",
+                    children: "// SETTINGS //"
                 }, void 0, false, {
                     fileName: "[project]/components/SettingsModal.tsx",
-                    lineNumber: 46,
+                    lineNumber: 47,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "toggle-row",
+                    className: "toggle-row border-b border-[rgba(0,255,255,0.2)] pb-4",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "toggle-label",
-                            children: "Music"
-                        }, void 0, false, {
-                            fileName: "[project]/components/SettingsModal.tsx",
-                            lineNumber: 51,
-                            columnNumber: 21
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                            className: `toggle-switch ${settings.musicOn ? "active" : ""}`,
-                            onClick: ()=>toggleSetting("musicOn"),
-                            "aria-label": `Music ${settings.musicOn ? "on" : "off"}`,
-                            "aria-pressed": settings.musicOn
+                            className: "toggle-label font-mono text-[var(--color-text-secondary)]",
+                            children: "MUSIC"
                         }, void 0, false, {
                             fileName: "[project]/components/SettingsModal.tsx",
                             lineNumber: 52,
                             columnNumber: 21
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            className: `w-14 h-7 rounded-none relative transition-all ${settings.musicOn ? 'bg-[rgba(0,255,255,0.3)] border-2 border-[var(--neon-cyan)] shadow-[0_0_10px_rgba(0,255,255,0.5)]' : 'bg-[rgba(255,255,255,0.1)] border-2 border-[var(--color-text-secondary)]'}`,
+                            onClick: ()=>toggleSetting("musicOn"),
+                            "aria-label": `Music ${settings.musicOn ? "on" : "off"}`,
+                            "aria-pressed": settings.musicOn,
+                            style: {
+                                clipPath: 'polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px))'
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: `absolute top-1 w-5 h-5 transition-all ${settings.musicOn ? 'right-1 bg-[var(--neon-cyan)] shadow-[0_0_8px_var(--neon-cyan)]' : 'left-1 bg-[var(--color-text-secondary)]'}`
+                            }, void 0, false, {
+                                fileName: "[project]/components/SettingsModal.tsx",
+                                lineNumber: 64,
+                                columnNumber: 25
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/components/SettingsModal.tsx",
+                            lineNumber: 53,
+                            columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/SettingsModal.tsx",
-                    lineNumber: 50,
+                    lineNumber: 51,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "toggle-row",
+                    className: "toggle-row border-b border-[rgba(0,255,255,0.2)] pb-4",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "toggle-label",
+                            className: "toggle-label font-mono text-[var(--color-text-secondary)]",
                             children: "SFX"
                         }, void 0, false, {
                             fileName: "[project]/components/SettingsModal.tsx",
-                            lineNumber: 61,
+                            lineNumber: 73,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                            className: `toggle-switch ${settings.sfxOn ? "active" : ""}`,
+                            className: `w-14 h-7 rounded-none relative transition-all ${settings.sfxOn ? 'bg-[rgba(0,255,255,0.3)] border-2 border-[var(--neon-cyan)] shadow-[0_0_10px_rgba(0,255,255,0.5)]' : 'bg-[rgba(255,255,255,0.1)] border-2 border-[var(--color-text-secondary)]'}`,
                             onClick: ()=>toggleSetting("sfxOn"),
                             "aria-label": `SFX ${settings.sfxOn ? "on" : "off"}`,
-                            "aria-pressed": settings.sfxOn
+                            "aria-pressed": settings.sfxOn,
+                            style: {
+                                clipPath: 'polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px))'
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: `absolute top-1 w-5 h-5 transition-all ${settings.sfxOn ? 'right-1 bg-[var(--neon-cyan)] shadow-[0_0_8px_var(--neon-cyan)]' : 'left-1 bg-[var(--color-text-secondary)]'}`
+                            }, void 0, false, {
+                                fileName: "[project]/components/SettingsModal.tsx",
+                                lineNumber: 85,
+                                columnNumber: 25
+                            }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/SettingsModal.tsx",
-                            lineNumber: 62,
+                            lineNumber: 74,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/SettingsModal.tsx",
-                    lineNumber: 60,
+                    lineNumber: 72,
                     columnNumber: 17
                 }, this),
                 error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                    className: "error-message",
-                    children: error
-                }, void 0, false, {
+                    className: "text-[var(--neon-pink)] text-sm mt-2 font-mono",
+                    children: [
+                        "ERROR: ",
+                        error
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/components/SettingsModal.tsx",
-                    lineNumber: 70,
+                    lineNumber: 93,
                     columnNumber: 27
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -372,28 +507,28 @@ function SettingsModal({ onClose }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             onClick: handleSave,
-                            className: "btn btn-primary flex-1",
+                            className: "btn btn-cyberpunk flex-1",
                             "aria-label": "Save",
-                            children: "SAVE"
+                            children: "[ SAVE ]"
                         }, void 0, false, {
                             fileName: "[project]/components/SettingsModal.tsx",
-                            lineNumber: 73,
+                            lineNumber: 96,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             onClick: onClose,
-                            className: "btn btn-secondary flex-1",
+                            className: "btn btn-cyberpunk-pink flex-1",
                             "aria-label": "Cancel",
-                            children: "CANCEL"
+                            children: "[ CANCEL ]"
                         }, void 0, false, {
                             fileName: "[project]/components/SettingsModal.tsx",
-                            lineNumber: 76,
+                            lineNumber: 99,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/SettingsModal.tsx",
-                    lineNumber: 72,
+                    lineNumber: 95,
                     columnNumber: 17
                 }, this)
             ]
@@ -421,169 +556,224 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 ;
 function HowToPlayModal({ onClose }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "modal-backdrop",
+        className: "modal-backdrop cyberpunk-overlay scanlines",
         onClick: onClose,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "modal-content",
+            className: "cyberpunk-panel p-6 min-w-[320px] max-w-[400px]",
             onClick: (e)=>e.stopPropagation(),
             role: "dialog",
             "aria-modal": "true",
             "aria-labelledby": "how-to-play-title",
+            style: {
+                background: 'rgba(10, 10, 26, 0.95)'
+            },
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                     id: "how-to-play-title",
-                    className: "modal-title",
-                    children: "HOW TO PLAY"
+                    className: "text-2xl font-bold mb-6 neon-cyan font-mono tracking-wider",
+                    children: "// TUTORIAL //"
                 }, void 0, false, {
                     fileName: "[project]/components/HowToPlayModal.tsx",
-                    lineNumber: 17,
+                    lineNumber: 18,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "space-y-4 text-[var(--color-text-primary)]",
+                    className: "space-y-5 text-[var(--color-text-primary)]",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "border-b border-[rgba(0,255,255,0.2)] pb-4",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-semibold mb-2 text-[var(--color-primary)]",
-                                    children: "🎯 Goal"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/HowToPlayModal.tsx",
-                                    lineNumber: 23,
-                                    columnNumber: 25
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-sm text-[var(--color-text-secondary)]",
-                                    children: "Drive as far as you can! Dodge obstacles and collect coins to increase your score."
+                                    className: "font-mono text-sm mb-2 neon-pink tracking-wider",
+                                    children: "> OBJECTIVE"
                                 }, void 0, false, {
                                     fileName: "[project]/components/HowToPlayModal.tsx",
                                     lineNumber: 24,
+                                    columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm text-[var(--color-text-secondary)] font-mono",
+                                    children: "Navigate the neon streets. Avoid obstacles. Collect credits to boost your score."
+                                }, void 0, false, {
+                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                    lineNumber: 25,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/HowToPlayModal.tsx",
-                            lineNumber: 22,
+                            lineNumber: 23,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "border-b border-[rgba(0,255,255,0.2)] pb-4",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-semibold mb-2 text-[var(--color-primary)]",
-                                    children: "🎮 Controls"
+                                    className: "font-mono text-sm mb-3 neon-pink tracking-wider",
+                                    children: "> CONTROLS"
                                 }, void 0, false, {
                                     fileName: "[project]/components/HowToPlayModal.tsx",
-                                    lineNumber: 30,
+                                    lineNumber: 31,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "text-sm text-[var(--color-text-secondary)] space-y-1",
+                                    className: "text-sm text-[var(--color-text-secondary)] space-y-2 font-mono",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                children: "Desktop:"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/HowToPlayModal.tsx",
-                                                lineNumber: 32,
-                                                columnNumber: 32
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/HowToPlayModal.tsx",
-                                            lineNumber: 32,
-                                            columnNumber: 29
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: "← / → Arrow keys to change lanes"
+                                            className: "neon-cyan text-xs tracking-wider mb-2",
+                                            children: "// DESKTOP //"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HowToPlayModal.tsx",
                                             lineNumber: 33,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: "Space to pause/resume"
-                                        }, void 0, false, {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "neon-yellow",
+                                                    children: "[←]"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                                    lineNumber: 34,
+                                                    columnNumber: 32
+                                                }, this),
+                                                " ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "neon-yellow",
+                                                    children: "[→]"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                                    lineNumber: 34,
+                                                    columnNumber: 73
+                                                }, this),
+                                                " Change lanes"
+                                            ]
+                                        }, void 0, true, {
                                             fileName: "[project]/components/HowToPlayModal.tsx",
                                             lineNumber: 34,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                children: "Mobile:"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/HowToPlayModal.tsx",
-                                                lineNumber: 35,
-                                                columnNumber: 49
-                                            }, this)
-                                        }, void 0, false, {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "neon-yellow",
+                                                    children: "[SPACE]"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                                    lineNumber: 35,
+                                                    columnNumber: 32
+                                                }, this),
+                                                " Pause/Resume"
+                                            ]
+                                        }, void 0, true, {
                                             fileName: "[project]/components/HowToPlayModal.tsx",
                                             lineNumber: 35,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: "Swipe left/right to change lanes"
+                                            className: "neon-pink text-xs tracking-wider mb-2 mt-4",
+                                            children: "// MOBILE //"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HowToPlayModal.tsx",
                                             lineNumber: 36,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: "Two-finger tap to pause/resume"
-                                        }, void 0, false, {
+                                            children: [
+                                                "Swipe ",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "neon-cyan",
+                                                    children: "←"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                                    lineNumber: 37,
+                                                    columnNumber: 38
+                                                }, this),
+                                                "/",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "neon-pink",
+                                                    children: "→"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                                    lineNumber: 37,
+                                                    columnNumber: 75
+                                                }, this),
+                                                " to steer"
+                                            ]
+                                        }, void 0, true, {
                                             fileName: "[project]/components/HowToPlayModal.tsx",
                                             lineNumber: 37,
+                                            columnNumber: 29
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            children: "Two-finger tap to pause"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HowToPlayModal.tsx",
+                                            lineNumber: 38,
                                             columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/HowToPlayModal.tsx",
-                                    lineNumber: 31,
+                                    lineNumber: 32,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/HowToPlayModal.tsx",
-                            lineNumber: 29,
+                            lineNumber: 30,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "pb-2",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-semibold mb-2 text-[var(--color-primary)]",
-                                    children: "💰 Scoring"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/HowToPlayModal.tsx",
-                                    lineNumber: 42,
-                                    columnNumber: 25
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-sm text-[var(--color-text-secondary)]",
-                                    children: "Each coin collected = +10 points"
+                                    className: "font-mono text-sm mb-2 neon-pink tracking-wider",
+                                    children: "> CREDITS"
                                 }, void 0, false, {
                                     fileName: "[project]/components/HowToPlayModal.tsx",
                                     lineNumber: 43,
                                     columnNumber: 25
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-sm text-[var(--color-text-secondary)] font-mono",
+                                    children: [
+                                        "Each token = ",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "neon-yellow",
+                                            children: "+10"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HowToPlayModal.tsx",
+                                            lineNumber: 45,
+                                            columnNumber: 42
+                                        }, this),
+                                        " credits"
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/HowToPlayModal.tsx",
+                                    lineNumber: 44,
+                                    columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/HowToPlayModal.tsx",
-                            lineNumber: 41,
+                            lineNumber: 42,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/HowToPlayModal.tsx",
-                    lineNumber: 21,
+                    lineNumber: 22,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                     onClick: onClose,
-                    className: "btn btn-primary w-full mt-6",
+                    className: "btn btn-cyberpunk w-full mt-6",
                     "aria-label": "Got it",
-                    children: "GOT IT"
+                    children: "[ UNDERSTOOD ]"
                 }, void 0, false, {
                     fileName: "[project]/components/HowToPlayModal.tsx",
-                    lineNumber: 49,
+                    lineNumber: 50,
                     columnNumber: 17
                 }, this)
             ]

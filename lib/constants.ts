@@ -33,24 +33,45 @@ export const GAME_CONFIG = {
     DESPAWN_DISTANCE: -10,
 };
 
-// Color palette from PRD (as hex numbers for ThreeJS)
+// Color palette - Cyberpunk Theme
 export const COLORS = {
-    CAR: 0xef4444, // Red
-    ROAD: 0x4a4a4a, // Asphalt gray (day mode)
-    LANE_DIVIDER: 0xffffff, // White (day mode)
-    COIN: 0xffd700, // Gold
-    OBSTACLE_CONE: 0xff6b35, // Orange-red
-    OBSTACLE_CAR: 0x3b82f6, // Blue
-    BACKGROUND: 0x87ceeb, // Sky blue (day mode)
+    // Main elements
+    CAR: 0x00ffff, // Neon cyan
+    CAR_ACCENT: 0xff00ff, // Neon magenta
+    ROAD: 0x0a0a0f, // Very dark blue-black
+    LANE_DIVIDER: 0x00ffff, // Neon cyan
+    COIN: 0xffff00, // Neon yellow
+    OBSTACLE_CONE: 0xff00ff, // Neon magenta
+    OBSTACLE_CAR: 0x9d00ff, // Neon purple
+    BACKGROUND: 0x0a0a1a, // Dark blue-black
 
-    // Day scene environment colors
-    SKY_TOP: 0x87ceeb, // Sky blue
-    SKY_BOTTOM: 0xe0f6ff, // Light blue (horizon)
-    GRASS: 0x7ec850, // Fresh green
-    TREE_TRUNK: 0x8b4513, // Saddle brown
-    TREE_LEAVES: 0x2d5016, // Dark green
-    CLOUD: 0xffffff, // White
-    ROAD_EDGE: 0xffeb3b, // Yellow road marking
+    // Cyberpunk environment colors
+    SKY_TOP: 0x0a0a1a, // Dark night sky
+    SKY_MIDDLE: 0x1a0a2e, // Dark purple
+    SKY_BOTTOM: 0x2d1b4e, // Purple horizon glow
+    GROUND: 0x0a0a0f, // Very dark
+    NEON_PINK: 0xff00ff, // Magenta
+    NEON_CYAN: 0x00ffff, // Cyan
+    NEON_PURPLE: 0x9d00ff, // Purple
+    NEON_BLUE: 0x0080ff, // Electric blue
+    NEON_GREEN: 0x00ff00, // Matrix green
+    NEON_YELLOW: 0xffff00, // Yellow
+    NEON_ORANGE: 0xff6600, // Orange
+
+    // Building colors
+    BUILDING_DARK: 0x0a0a15, // Dark building base
+    BUILDING_ACCENT: 0x1a1a2e, // Slightly lighter
+    WINDOW_GLOW: 0x00ffff, // Cyan windows
+
+    // Road elements
+    ROAD_EDGE: 0xff00ff, // Magenta road edge
+    ROAD_CENTER: 0x00ffff, // Cyan center line
+
+    // Legacy (for compatibility)
+    GRASS: 0x0a0a0f,
+    TREE_TRUNK: 0x1a1a2e,
+    TREE_LEAVES: 0x00ff00,
+    CLOUD: 0x1a0a2e,
 };
 
 // LocalStorage keys
