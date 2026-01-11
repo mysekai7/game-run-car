@@ -36,12 +36,21 @@ export const GAME_CONFIG = {
 // Color palette from PRD (as hex numbers for ThreeJS)
 export const COLORS = {
     CAR: 0xef4444, // Red
-    ROAD: 0x1e293b, // Dark slate
-    LANE_DIVIDER: 0x94a3b8, // Slate gray
-    COIN: 0xfbbf24, // Amber/Gold
-    OBSTACLE_CONE: 0xfb923c, // Orange
+    ROAD: 0x4a4a4a, // Asphalt gray (day mode)
+    LANE_DIVIDER: 0xffffff, // White (day mode)
+    COIN: 0xffd700, // Gold
+    OBSTACLE_CONE: 0xff6b35, // Orange-red
     OBSTACLE_CAR: 0x3b82f6, // Blue
-    BACKGROUND: 0x0f172a, // Dark background
+    BACKGROUND: 0x87ceeb, // Sky blue (day mode)
+
+    // Day scene environment colors
+    SKY_TOP: 0x87ceeb, // Sky blue
+    SKY_BOTTOM: 0xe0f6ff, // Light blue (horizon)
+    GRASS: 0x7ec850, // Fresh green
+    TREE_TRUNK: 0x8b4513, // Saddle brown
+    TREE_LEAVES: 0x2d5016, // Dark green
+    CLOUD: 0xffffff, // White
+    ROAD_EDGE: 0xffeb3b, // Yellow road marking
 };
 
 // LocalStorage keys

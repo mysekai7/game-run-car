@@ -54,12 +54,20 @@ const GAME_CONFIG = {
 };
 const COLORS = {
     CAR: 0xef4444,
-    ROAD: 0x1e293b,
-    LANE_DIVIDER: 0x94a3b8,
-    COIN: 0xfbbf24,
-    OBSTACLE_CONE: 0xfb923c,
+    ROAD: 0x4a4a4a,
+    LANE_DIVIDER: 0xffffff,
+    COIN: 0xffd700,
+    OBSTACLE_CONE: 0xff6b35,
     OBSTACLE_CAR: 0x3b82f6,
-    BACKGROUND: 0x0f172a
+    BACKGROUND: 0x87ceeb,
+    // Day scene environment colors
+    SKY_TOP: 0x87ceeb,
+    SKY_BOTTOM: 0xe0f6ff,
+    GRASS: 0x7ec850,
+    TREE_TRUNK: 0x8b4513,
+    TREE_LEAVES: 0x2d5016,
+    CLOUD: 0xffffff,
+    ROAD_EDGE: 0xffeb3b
 };
 const STORAGE_KEYS = {
     SETTINGS: "play-run-car-settings",

@@ -23,7 +23,7 @@ interface GameCanvasProps {
 }
 
 interface GameObject {
-    mesh: THREE.Mesh;
+    mesh: THREE.Object3D; // Changed from THREE.Mesh to support Group
     lane: number;
     type: "obstacle" | "coin";
 }
@@ -59,8 +59,10 @@ export default function GameCanvas({
     const [currentLane, setCurrentLane] = useState(1); // 0=left, 1=center, 2=right
     const [countdown, setCountdown] = useState<number | null>(3);
     const [isShaking, setIsShaking] = useState(false);
+    const [isCameraShaking, setIsCameraShaking] = useState(false);
     const [internalScore, setInternalScore] = useState(0);
     const [internalDistance, setInternalDistance] = useState(0);
+    const cameraShakeStartTime = useRef<number>(0);
 
     // Initialize ThreeJS scene
     useEffect(() => {
@@ -72,8 +74,8 @@ export default function GameCanvas({
 
         // Scene
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(COLORS.BACKGROUND);
-        scene.fog = new THREE.Fog(COLORS.BACKGROUND, 20, 50);
+        scene.background = new THREE.Color(COLORS.SKY_TOP);
+        scene.fog = new THREE.Fog(COLORS.SKY_BOTTOM, 30, 80);
         sceneRef.current = scene;
 
         // Camera
@@ -89,13 +91,26 @@ export default function GameCanvas({
         container.appendChild(renderer.domElement);
         rendererRef.current = renderer;
 
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        // Lighting - Bright daylight
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
         scene.add(ambientLight);
 
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-        directionalLight.position.set(5, 10, -5);
+        // Sun (directional light)
+        const directionalLight = new THREE.DirectionalLight(0xffffee, 1.2);
+        directionalLight.position.set(10, 20, -10);
+        directionalLight.castShadow = false; // Disable for performance
         scene.add(directionalLight);
+
+        // Hemisphere light for sky ambient
+        const hemisphereLight = new THREE.HemisphereLight(
+            COLORS.SKY_TOP,    // Sky color
+            COLORS.GRASS,      // Ground color
+            0.4
+        );
+        scene.add(hemisphereLight);
+
+        // Create sky gradient and clouds
+        createSkyEnvironment(scene);
 
         // Create road
         const road = createRoad();
@@ -107,6 +122,12 @@ export default function GameCanvas({
         car.position.set(GAME_CONFIG.LANE_POSITIONS[1], 0.3, 0);
         scene.add(car);
         carRef.current = car;
+
+        // Add environment decorations
+        addEnvironmentDecorations(scene);
+
+        // Add road scene elements
+        addRoadSceneElements(scene);
 
         // Handle resize
         const handleResize = () => {
@@ -128,10 +149,108 @@ export default function GameCanvas({
         };
     }, []);
 
+    // Helper function to dispose of Object3D (Mesh or Group)
+    function disposeObject3D(obj: THREE.Object3D) {
+        if (obj instanceof THREE.Mesh) {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) {
+                if (Array.isArray(obj.material)) {
+                    obj.material.forEach(mat => mat.dispose());
+                } else {
+                    obj.material.dispose();
+                }
+            }
+        }
+        // Recursively dispose children
+        obj.children.forEach(child => disposeObject3D(child));
+    }
+
+    // Create sky environment with clouds
+    function createSkyEnvironment(scene: THREE.Scene) {
+        // Create sky gradient backdrop (far plane)
+        const skyGeometry = new THREE.PlaneGeometry(200, 100);
+        const skyCanvas = document.createElement('canvas');
+        skyCanvas.width = 256;
+        skyCanvas.height = 256;
+        const skyCtx = skyCanvas.getContext('2d');
+
+        if (skyCtx) {
+            const gradient = skyCtx.createLinearGradient(0, 0, 0, 256);
+            gradient.addColorStop(0, '#87CEEB'); // Sky blue top
+            gradient.addColorStop(0.6, '#B0E0E6'); // Powder blue middle
+            gradient.addColorStop(1, '#E0F6FF'); // Light blue horizon
+            skyCtx.fillStyle = gradient;
+            skyCtx.fillRect(0, 0, 256, 256);
+        }
+
+        const skyTexture = new THREE.CanvasTexture(skyCanvas);
+        const skyMaterial = new THREE.MeshBasicMaterial({
+            map: skyTexture,
+            side: THREE.DoubleSide
+        });
+        const skyBackdrop = new THREE.Mesh(skyGeometry, skyMaterial);
+        skyBackdrop.position.set(0, 20, 50);
+        scene.add(skyBackdrop);
+
+        // Create simple clouds
+        const cloudPositions = [
+            { x: -15, y: 25, z: 40, scale: 1 },
+            { x: 10, y: 28, z: 35, scale: 0.8 },
+            { x: -5, y: 30, z: 45, scale: 1.2 },
+            { x: 18, y: 26, z: 42, scale: 0.9 },
+            { x: -20, y: 29, z: 38, scale: 1.1 },
+        ];
+
+        cloudPositions.forEach(pos => {
+            const cloud = createCloud();
+            cloud.position.set(pos.x, pos.y, pos.z);
+            cloud.scale.setScalar(pos.scale);
+            scene.add(cloud);
+        });
+    }
+
+    // Create a simple stylized cloud
+    function createCloud(): THREE.Group {
+        const cloud = new THREE.Group();
+        const cloudMaterial = new THREE.MeshStandardMaterial({
+            color: COLORS.CLOUD,
+            transparent: true,
+            opacity: 0.9,
+        });
+
+        // Create cloud puffs (overlapping spheres)
+        const puffPositions = [
+            { x: 0, y: 0, z: 0, scale: 1 },
+            { x: 0.8, y: 0.1, z: 0, scale: 0.8 },
+            { x: -0.8, y: 0.1, z: 0, scale: 0.8 },
+            { x: 0.4, y: 0.3, z: 0, scale: 0.6 },
+            { x: -0.4, y: 0.3, z: 0, scale: 0.6 },
+        ];
+
+        puffPositions.forEach(pos => {
+            const puffGeometry = new THREE.SphereGeometry(1.5 * pos.scale, 8, 8);
+            const puff = new THREE.Mesh(puffGeometry, cloudMaterial);
+            puff.position.set(pos.x, pos.y, pos.z);
+            cloud.add(puff);
+        });
+
+        return cloud;
+    }
+
     // Create road with lanes
     function createRoad(): THREE.Group {
         const road = new THREE.Group();
         const dividers: THREE.Mesh[] = [];
+
+        // Grass ground (sides of the road)
+        const grassGeometry = new THREE.PlaneGeometry(60, GAME_CONFIG.ROAD_LENGTH + 20);
+        const grassMaterial = new THREE.MeshStandardMaterial({
+            color: COLORS.GRASS,
+        });
+        const grassMesh = new THREE.Mesh(grassGeometry, grassMaterial);
+        grassMesh.rotation.x = -Math.PI / 2;
+        grassMesh.position.set(0, -0.01, GAME_CONFIG.ROAD_LENGTH / 2);
+        road.add(grassMesh);
 
         // Road surface
         const roadGeometry = new THREE.PlaneGeometry(
@@ -147,9 +266,27 @@ export default function GameCanvas({
         roadMesh.position.set(0, 0, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
         road.add(roadMesh);
 
-        // Lane dividers
+        // Road edge lines (yellow)
+        const edgeLineGeometry = new THREE.PlaneGeometry(0.2, GAME_CONFIG.ROAD_LENGTH);
+        const edgeLineMaterial = new THREE.MeshBasicMaterial({
+            color: COLORS.ROAD_EDGE,
+        });
+
+        // Left edge line
+        const leftEdge = new THREE.Mesh(edgeLineGeometry, edgeLineMaterial);
+        leftEdge.rotation.x = -Math.PI / 2;
+        leftEdge.position.set(-GAME_CONFIG.ROAD_WIDTH / 2 + 0.1, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(leftEdge);
+
+        // Right edge line
+        const rightEdge = new THREE.Mesh(edgeLineGeometry, edgeLineMaterial);
+        rightEdge.rotation.x = -Math.PI / 2;
+        rightEdge.position.set(GAME_CONFIG.ROAD_WIDTH / 2 - 0.1, 0.02, GAME_CONFIG.ROAD_LENGTH / 2 - 5);
+        road.add(rightEdge);
+
+        // Lane dividers (white dashed lines)
         const dividerGeometry = new THREE.PlaneGeometry(0.15, 2.5);
-        const dividerMaterial = new THREE.MeshStandardMaterial({
+        const dividerMaterial = new THREE.MeshBasicMaterial({
             color: COLORS.LANE_DIVIDER,
         });
 
@@ -179,6 +316,279 @@ export default function GameCanvas({
         return road;
     }
 
+    // Create a tree decoration
+    function createTree(): THREE.Group {
+        const tree = new THREE.Group();
+
+        // Tree trunk
+        const trunkGeometry = new THREE.CylinderGeometry(0.15, 0.2, 1.5, 8);
+        const trunkMaterial = new THREE.MeshStandardMaterial({
+            color: COLORS.TREE_TRUNK,
+        });
+        const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+        trunk.position.y = 0.75;
+        tree.add(trunk);
+
+        // Tree foliage (3 sphere layers)
+        const foliageGeometry = new THREE.SphereGeometry(0.6, 8, 8);
+        const foliageMaterial = new THREE.MeshStandardMaterial({
+            color: COLORS.TREE_LEAVES,
+        });
+
+        const foliage1 = new THREE.Mesh(foliageGeometry, foliageMaterial);
+        foliage1.position.y = 1.5;
+        tree.add(foliage1);
+
+        const foliage2 = new THREE.Mesh(foliageGeometry, foliageMaterial);
+        foliage2.position.y = 1.8;
+        foliage2.scale.setScalar(0.8);
+        tree.add(foliage2);
+
+        const foliage3 = new THREE.Mesh(foliageGeometry, foliageMaterial);
+        foliage3.position.y = 2.1;
+        foliage3.scale.setScalar(0.6);
+        tree.add(foliage3);
+
+        return tree;
+    }
+
+    // Create a street lamp
+    function createStreetLamp(): THREE.Group {
+        const lamp = new THREE.Group();
+
+        // Pole
+        const poleGeometry = new THREE.CylinderGeometry(0.08, 0.08, 2.5, 8);
+        const poleMaterial = new THREE.MeshStandardMaterial({
+            color: 0x555555,
+            metalness: 0.8,
+            roughness: 0.2,
+        });
+        const pole = new THREE.Mesh(poleGeometry, poleMaterial);
+        pole.position.y = 1.25;
+        lamp.add(pole);
+
+        // Lamp head (box shape)
+        const lampHeadGeometry = new THREE.BoxGeometry(0.3, 0.2, 0.3);
+        const lampHeadMaterial = new THREE.MeshStandardMaterial({
+            color: 0x333333,
+        });
+        const lampHead = new THREE.Mesh(lampHeadGeometry, lampHeadMaterial);
+        lampHead.position.y = 2.5;
+        lamp.add(lampHead);
+
+        // Light source (emissive)
+        const lightGeometry = new THREE.BoxGeometry(0.25, 0.15, 0.25);
+        const lightMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffffcc,
+        });
+        const light = new THREE.Mesh(lightGeometry, lightMaterial);
+        light.position.y = 2.4;
+        lamp.add(light);
+
+        return lamp;
+    }
+
+    // Create roadside fence segment
+    function createFence(): THREE.Group {
+        const fence = new THREE.Group();
+        const postMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
+        const railMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
+
+        // Two posts
+        const postGeometry = new THREE.BoxGeometry(0.1, 0.8, 0.1);
+        const post1 = new THREE.Mesh(postGeometry, postMaterial);
+        post1.position.set(-0.4, 0.4, 0);
+        fence.add(post1);
+
+        const post2 = new THREE.Mesh(postGeometry, postMaterial);
+        post2.position.set(0.4, 0.4, 0);
+        fence.add(post2);
+
+        // Horizontal rails
+        const railGeometry = new THREE.BoxGeometry(0.9, 0.05, 0.05);
+        const rail1 = new THREE.Mesh(railGeometry, railMaterial);
+        rail1.position.y = 0.3;
+        fence.add(rail1);
+
+        const rail2 = new THREE.Mesh(railGeometry, railMaterial);
+        rail2.position.y = 0.6;
+        fence.add(rail2);
+
+        return fence;
+    }
+
+    // Add environment decorations to the scene
+    function addEnvironmentDecorations(scene: THREE.Scene) {
+        const decorationSpacing = 3; // Medium density: every 3 meters
+        const decorationTypes = ['tree', 'lamp', 'fence', 'tree']; // Pattern
+        const roadSides = [-6, 6]; // Left and right sides of the road
+
+        for (let z = -10; z < GAME_CONFIG.ROAD_LENGTH; z += decorationSpacing) {
+            roadSides.forEach((sideX, sideIndex) => {
+                const typeIndex = Math.floor((z / decorationSpacing + sideIndex) % decorationTypes.length);
+                const type = decorationTypes[typeIndex];
+
+                let decoration: THREE.Group | null = null;
+                switch (type) {
+                    case 'tree':
+                        decoration = createTree();
+                        break;
+                    case 'lamp':
+                        decoration = createStreetLamp();
+                        break;
+                    case 'fence':
+                        decoration = createFence();
+                        break;
+                }
+
+                if (decoration) {
+                    decoration.position.set(sideX, 0, z);
+                    // Add slight random rotation for variety
+                    decoration.rotation.y = (Math.random() - 0.5) * 0.3;
+                    scene.add(decoration);
+                }
+            });
+        }
+    }
+
+    // Create traffic light
+    function createTrafficLight(): THREE.Group {
+        const trafficLight = new THREE.Group();
+
+        // Pole
+        const poleGeometry = new THREE.CylinderGeometry(0.1, 0.1, 2, 8);
+        const poleMaterial = new THREE.MeshStandardMaterial({ color: 0x333333 });
+        const pole = new THREE.Mesh(poleGeometry, poleMaterial);
+        pole.position.y = 1;
+        trafficLight.add(pole);
+
+        // Light box
+        const boxGeometry = new THREE.BoxGeometry(0.4, 1, 0.3);
+        const boxMaterial = new THREE.MeshStandardMaterial({ color: 0x222222 });
+        const box = new THREE.Mesh(boxGeometry, boxMaterial);
+        box.position.y = 2.5;
+        trafficLight.add(box);
+
+        // Traffic lights (red, yellow, green)
+        const lightGeometry = new THREE.CircleGeometry(0.12, 16);
+        const lightPositions = [
+            { y: 2.8, color: 0xff0000 },  // Red
+            { y: 2.5, color: 0xffff00 },  // Yellow
+            { y: 2.2, color: 0x00ff00 },  // Green (lit)
+        ];
+
+        lightPositions.forEach(({ y, color }, index) => {
+            const lightMaterial = new THREE.MeshBasicMaterial({
+                color: color,
+                transparent: true,
+                opacity: index === 2 ? 1.0 : 0.3, // Only green light is lit
+            });
+            const light = new THREE.Mesh(lightGeometry, lightMaterial);
+            light.position.set(0, y, 0.16);
+            trafficLight.add(light);
+        });
+
+        return trafficLight;
+    }
+
+    // Create crosswalk (pedestrian crossing)
+    function createCrosswalk(z: number): THREE.Group {
+        const crosswalk = new THREE.Group();
+        const stripeWidth = 0.8;
+        const stripeLength = GAME_CONFIG.ROAD_WIDTH;
+        const numStripes = 8;
+        const spacing = 0.4;
+
+        for (let i = 0; i < numStripes; i++) {
+            const stripeGeometry = new THREE.PlaneGeometry(stripeLength, stripeWidth);
+            const stripeMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                side: THREE.DoubleSide,
+            });
+            const stripe = new THREE.Mesh(stripeGeometry, stripeMaterial);
+            stripe.rotation.x = -Math.PI / 2;
+            stripe.position.set(0, 0.03, z + i * (stripeWidth + spacing));
+            crosswalk.add(stripe);
+        }
+
+        return crosswalk;
+    }
+
+    // Create road sign
+    function createRoadSign(signType: 'speed' | 'warning'): THREE.Group {
+        const sign = new THREE.Group();
+
+        // Pole
+        const poleGeometry = new THREE.CylinderGeometry(0.05, 0.05, 1.5, 8);
+        const poleMaterial = new THREE.MeshStandardMaterial({ color: 0x777777 });
+        const pole = new THREE.Mesh(poleGeometry, poleMaterial);
+        pole.position.y = 0.75;
+        sign.add(pole);
+
+        // Sign board
+        const boardGeometry = signType === 'speed'
+            ? new THREE.CircleGeometry(0.3, 32)
+            : new THREE.BoxGeometry(0.5, 0.5, 0.05);
+
+        const boardMaterial = new THREE.MeshStandardMaterial({
+            color: signType === 'speed' ? 0xffffff : 0xffcc00,
+        });
+        const board = new THREE.Mesh(boardGeometry, boardMaterial);
+        board.position.y = 1.5;
+        sign.add(board);
+
+        // Red circle border for speed sign
+        if (signType === 'speed') {
+            const borderGeometry = new THREE.RingGeometry(0.28, 0.32, 32);
+            const borderMaterial = new THREE.MeshBasicMaterial({
+                color: 0xff0000,
+                side: THREE.DoubleSide,
+            });
+            const border = new THREE.Mesh(borderGeometry, borderMaterial);
+            border.position.set(0, 1.5, 0.01);
+            sign.add(border);
+        }
+
+        return sign;
+    }
+
+    // Add road scene elements
+    function addRoadSceneElements(scene: THREE.Scene) {
+        // Add traffic lights at specific positions
+        const trafficLightPositions = [
+            { x: -5, z: 15 },
+            { x: 5, z: 15 },
+            { x: -5, z: 35 },
+            { x: 5, z: 35 },
+        ];
+
+        trafficLightPositions.forEach(({ x, z }) => {
+            const trafficLight = createTrafficLight();
+            trafficLight.position.set(x, 0, z);
+            scene.add(trafficLight);
+        });
+
+        // Add crosswalks
+        const crosswalkPositions = [10, 30];
+        crosswalkPositions.forEach(z => {
+            const crosswalk = createCrosswalk(z);
+            scene.add(crosswalk);
+        });
+
+        // Add road signs
+        const signPositions = [
+            { x: -5.5, z: 5, type: 'speed' as const },
+            { x: 5.5, z: 20, type: 'warning' as const },
+            { x: -5.5, z: 40, type: 'speed' as const },
+        ];
+
+        signPositions.forEach(({ x, z, type }) => {
+            const sign = createRoadSign(type);
+            sign.position.set(x, 0, z);
+            scene.add(sign);
+        });
+    }
+
     // Create player car
     function createCar(): THREE.Group {
         const car = new THREE.Group();
@@ -189,7 +599,11 @@ export default function GameCanvas({
             GAME_CONFIG.CAR_SIZE.height,
             GAME_CONFIG.CAR_SIZE.depth
         );
-        const bodyMaterial = new THREE.MeshStandardMaterial({ color: COLORS.CAR });
+        const bodyMaterial = new THREE.MeshStandardMaterial({
+            color: COLORS.CAR,
+            metalness: 0.6,
+            roughness: 0.4,
+        });
         const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
         body.position.y = GAME_CONFIG.CAR_SIZE.height / 2;
         car.add(body);
@@ -205,9 +619,89 @@ export default function GameCanvas({
         roof.position.z = -0.2;
         car.add(roof);
 
-        // Wheels
+        // Windshield (front)
+        const windshieldGeometry = new THREE.BoxGeometry(
+            GAME_CONFIG.CAR_SIZE.width * 0.68,
+            GAME_CONFIG.CAR_SIZE.height * 0.5,
+            0.05
+        );
+        const glassMaterial = new THREE.MeshStandardMaterial({
+            color: 0x88ccff,
+            transparent: true,
+            opacity: 0.4,
+            metalness: 0.9,
+            roughness: 0.1,
+        });
+        const windshield = new THREE.Mesh(windshieldGeometry, glassMaterial);
+        windshield.position.y = GAME_CONFIG.CAR_SIZE.height + 0.1;
+        windshield.position.z = 0.3;
+        car.add(windshield);
+
+        // Rear window
+        const rearWindow = new THREE.Mesh(windshieldGeometry, glassMaterial);
+        rearWindow.position.y = GAME_CONFIG.CAR_SIZE.height + 0.1;
+        rearWindow.position.z = -0.7;
+        car.add(rearWindow);
+
+        // Headlights (front)
+        const headlightGeometry = new THREE.BoxGeometry(0.15, 0.15, 0.1);
+        const headlightMaterial = new THREE.MeshBasicMaterial({ color: 0xffffee });
+
+        const leftHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+        leftHeadlight.position.set(-0.45, 0.35, 1.05);
+        car.add(leftHeadlight);
+
+        const rightHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+        rightHeadlight.position.set(0.45, 0.35, 1.05);
+        car.add(rightHeadlight);
+
+        // Taillights (rear)
+        const taillightGeometry = new THREE.BoxGeometry(0.15, 0.15, 0.08);
+        const taillightMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+
+        const leftTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+        leftTaillight.position.set(-0.45, 0.35, -1.04);
+        car.add(leftTaillight);
+
+        const rightTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+        rightTaillight.position.set(0.45, 0.35, -1.04);
+        car.add(rightTaillight);
+
+        // Front bumper
+        const bumperGeometry = new THREE.BoxGeometry(
+            GAME_CONFIG.CAR_SIZE.width + 0.1,
+            0.15,
+            0.2
+        );
+        const bumperMaterial = new THREE.MeshStandardMaterial({
+            color: 0x333333,
+            metalness: 0.7,
+            roughness: 0.3,
+        });
+        const frontBumper = new THREE.Mesh(bumperGeometry, bumperMaterial);
+        frontBumper.position.set(0, 0.15, 1.1);
+        car.add(frontBumper);
+
+        // Rear bumper
+        const rearBumper = new THREE.Mesh(bumperGeometry, bumperMaterial);
+        rearBumper.position.set(0, 0.15, -1.1);
+        car.add(rearBumper);
+
+        // Wheels (improved with rims)
         const wheelGeometry = new THREE.CylinderGeometry(0.2, 0.2, 0.15, 16);
-        const wheelMaterial = new THREE.MeshStandardMaterial({ color: 0x333333 });
+        const wheelMaterial = new THREE.MeshStandardMaterial({
+            color: 0x222222,
+            metalness: 0.3,
+            roughness: 0.8,
+        });
+
+        // Rim geometry
+        const rimGeometry = new THREE.CylinderGeometry(0.12, 0.12, 0.16, 8);
+        const rimMaterial = new THREE.MeshStandardMaterial({
+            color: 0xcccccc,
+            metalness: 0.9,
+            roughness: 0.2,
+        });
 
         const wheelPositions = [
             { x: -0.5, z: 0.6 },
@@ -217,87 +711,230 @@ export default function GameCanvas({
         ];
 
         wheelPositions.forEach((pos) => {
+            // Wheel tire
             const wheel = new THREE.Mesh(wheelGeometry, wheelMaterial);
             wheel.rotation.z = Math.PI / 2;
             wheel.position.set(pos.x, 0.2, pos.z);
             car.add(wheel);
+
+            // Wheel rim
+            const rim = new THREE.Mesh(rimGeometry, rimMaterial);
+            rim.rotation.z = Math.PI / 2;
+            rim.position.set(pos.x, 0.2, pos.z);
+            car.add(rim);
         });
 
         return car;
     }
 
     // Create obstacle
-    function createObstacle(lane: number): THREE.Mesh {
-        const isCarObstacle = Math.random() > 0.5;
-        let mesh: THREE.Mesh;
+    function createObstacle(lane: number): THREE.Group {
+        const obstacle = new THREE.Group();
+        const obstacleType = Math.random();
 
-        if (isCarObstacle) {
-            // Static car obstacle
-            const geometry = new THREE.BoxGeometry(1.2, 0.8, 2);
-            const material = new THREE.MeshStandardMaterial({
+        if (obstacleType < 0.4) {
+            // Static car obstacle (improved)
+            const bodyGeometry = new THREE.BoxGeometry(1.2, 0.7, 2);
+            const bodyMaterial = new THREE.MeshStandardMaterial({
                 color: COLORS.OBSTACLE_CAR,
+                metalness: 0.5,
+                roughness: 0.5,
             });
-            mesh = new THREE.Mesh(geometry, material);
-            mesh.position.y = 0.4;
-        } else {
-            // Cone obstacle
-            const geometry = new THREE.ConeGeometry(0.4, 1, 8);
-            const material = new THREE.MeshStandardMaterial({
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            body.position.y = 0.35;
+            obstacle.add(body);
+
+            // Car roof
+            const roofGeometry = new THREE.BoxGeometry(0.9, 0.4, 1);
+            const roof = new THREE.Mesh(roofGeometry, bodyMaterial);
+            roof.position.y = 0.75;
+            roof.position.z = -0.2;
+            obstacle.add(roof);
+
+            // Windows (transparent)
+            const windowGeometry = new THREE.BoxGeometry(0.88, 0.35, 0.05);
+            const windowMaterial = new THREE.MeshStandardMaterial({
+                color: 0x88ccff,
+                transparent: true,
+                opacity: 0.3,
+            });
+            const rearWindow = new THREE.Mesh(windowGeometry, windowMaterial);
+            rearWindow.position.y = 0.75;
+            rearWindow.position.z = -0.72;
+            obstacle.add(rearWindow);
+
+            // Simple wheels
+            const wheelGeometry = new THREE.CylinderGeometry(0.18, 0.18, 0.12, 8);
+            const wheelMaterial = new THREE.MeshStandardMaterial({ color: 0x222222 });
+
+            const wheelPositions = [
+                { x: -0.5, z: 0.6 },
+                { x: 0.5, z: 0.6 },
+                { x: -0.5, z: -0.6 },
+                { x: 0.5, z: -0.6 },
+            ];
+
+            wheelPositions.forEach((pos) => {
+                const wheel = new THREE.Mesh(wheelGeometry, wheelMaterial);
+                wheel.rotation.z = Math.PI / 2;
+                wheel.position.set(pos.x, 0.18, pos.z);
+                obstacle.add(wheel);
+            });
+        } else if (obstacleType < 0.7) {
+            // Traffic cone (improved with stripes)
+            const coneGeometry = new THREE.ConeGeometry(0.35, 0.9, 8);
+            const coneMaterial = new THREE.MeshStandardMaterial({
                 color: COLORS.OBSTACLE_CONE,
             });
-            mesh = new THREE.Mesh(geometry, material);
-            mesh.position.y = 0.5;
+            const cone = new THREE.Mesh(coneGeometry, coneMaterial);
+            cone.position.y = 0.45;
+            obstacle.add(cone);
+
+            // White stripes on cone
+            const stripeGeometry = new THREE.RingGeometry(0.25, 0.3, 8);
+            const stripeMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                side: THREE.DoubleSide,
+            });
+
+            [0.3, 0.6].forEach((yPos) => {
+                const stripe = new THREE.Mesh(stripeGeometry, stripeMaterial);
+                stripe.rotation.x = Math.PI / 2;
+                stripe.position.y = yPos;
+                obstacle.add(stripe);
+            });
+
+            // Cone base
+            const baseGeometry = new THREE.CylinderGeometry(0.4, 0.4, 0.05, 8);
+            const baseMaterial = new THREE.MeshStandardMaterial({ color: 0x222222 });
+            const base = new THREE.Mesh(baseGeometry, baseMaterial);
+            base.position.y = 0.025;
+            obstacle.add(base);
+        } else {
+            // Barrier/roadblock
+            const barrierGroup = new THREE.Group();
+
+            // Support posts
+            const postGeometry = new THREE.BoxGeometry(0.1, 0.8, 0.1);
+            const postMaterial = new THREE.MeshStandardMaterial({ color: 0xcccccc });
+
+            const leftPost = new THREE.Mesh(postGeometry, postMaterial);
+            leftPost.position.set(-0.5, 0.4, 0);
+            barrierGroup.add(leftPost);
+
+            const rightPost = new THREE.Mesh(postGeometry, postMaterial);
+            rightPost.position.set(0.5, 0.4, 0);
+            barrierGroup.add(rightPost);
+
+            // Striped bar
+            const barGeometry = new THREE.BoxGeometry(1.1, 0.15, 0.15);
+            const barMaterial = new THREE.MeshStandardMaterial({
+                color: 0xff6b35,
+            });
+            const bar = new THREE.Mesh(barGeometry, barMaterial);
+            bar.position.y = 0.5;
+            barrierGroup.add(bar);
+
+            // White stripes on bar
+            for (let i = 0; i < 3; i++) {
+                const stripeGeometry = new THREE.BoxGeometry(0.15, 0.16, 0.16);
+                const stripeMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+                const stripe = new THREE.Mesh(stripeGeometry, stripeMaterial);
+                stripe.position.set(-0.4 + i * 0.4, 0.5, 0);
+                barrierGroup.add(stripe);
+            }
+
+            obstacle.add(barrierGroup);
         }
 
-        mesh.position.x = GAME_CONFIG.LANE_POSITIONS[lane];
-        mesh.position.z = GAME_CONFIG.SPAWN_DISTANCE;
+        obstacle.position.x = GAME_CONFIG.LANE_POSITIONS[lane];
+        obstacle.position.z = GAME_CONFIG.SPAWN_DISTANCE;
 
-        return mesh;
+        return obstacle;
     }
 
     // Create coin
-    function createCoin(lane: number): THREE.Mesh {
+    function createCoin(lane: number): THREE.Group {
+        const coinGroup = new THREE.Group();
+
+        // Main coin ring (Torus)
         const geometry = new THREE.TorusGeometry(
             GAME_CONFIG.COIN_SIZE,
-            GAME_CONFIG.COIN_SIZE * 0.3,
-            8,
-            16
+            GAME_CONFIG.COIN_SIZE * 0.25,
+            12,
+            24
         );
         const material = new THREE.MeshStandardMaterial({
             color: COLORS.COIN,
-            metalness: 0.8,
-            roughness: 0.2,
+            metalness: 1.0,
+            roughness: 0.1,
+            emissive: 0xffaa00,
+            emissiveIntensity: 0.3,
         });
-        const mesh = new THREE.Mesh(geometry, material);
+        const coinRing = new THREE.Mesh(geometry, material);
+        coinGroup.add(coinRing);
 
-        mesh.position.x = GAME_CONFIG.LANE_POSITIONS[lane];
-        mesh.position.y = 1;
-        mesh.position.z = GAME_CONFIG.SPAWN_DISTANCE;
+        // Inner star decoration
+        const starShape = new THREE.Shape();
+        const starPoints = 5;
+        const outerRadius = 0.3;
+        const innerRadius = 0.15;
 
-        return mesh;
+        for (let i = 0; i < starPoints * 2; i++) {
+            const angle = (i * Math.PI) / starPoints;
+            const radius = i % 2 === 0 ? outerRadius : innerRadius;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            if (i === 0) {
+                starShape.moveTo(x, y);
+            } else {
+                starShape.lineTo(x, y);
+            }
+        }
+        starShape.closePath();
+
+        const starGeometry = new THREE.ShapeGeometry(starShape);
+        const starMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffd700,
+            side: THREE.DoubleSide,
+        });
+        const star = new THREE.Mesh(starGeometry, starMaterial);
+        coinGroup.add(star);
+
+        // Add point light for glow effect
+        const pointLight = new THREE.PointLight(0xffd700, 0.5, 3);
+        pointLight.position.set(0, 0, 0);
+        coinGroup.add(pointLight);
+
+        coinGroup.position.x = GAME_CONFIG.LANE_POSITIONS[lane];
+        coinGroup.position.y = 1;
+        coinGroup.position.z = GAME_CONFIG.SPAWN_DISTANCE;
+
+        // Store initial Y position for floating animation
+        (coinGroup as any).baseY = 1;
+        (coinGroup as any).floatOffset = Math.random() * Math.PI * 2;
+
+        return coinGroup;
     }
 
-    // Handle collision
-    const handleCollision = useCallback(
-        (type: "obstacle" | "coin") => {
+    // Handle obstacle collision
+    const handleObstacleCollision = useCallback(
+        (currentTime: number) => {
             const settings = getSettings();
 
-            if (type === "obstacle") {
-                setIsShaking(true);
-                setTimeout(() => setIsShaking(false), GAME_CONFIG.CRASH_SHAKE_DURATION);
-                if (settings.sfxOn) {
-                    playCrashSound();
-                }
-                onCrash(internalScore, internalDistance);
-            } else {
-                if (settings.sfxOn) {
-                    playCoinSound();
-                }
-                setInternalScore((prev) => prev + GAME_CONFIG.COIN_SCORE);
-                setScore((prev: number) => prev + GAME_CONFIG.COIN_SCORE);
+            setIsShaking(true);
+            setIsCameraShaking(true);
+            cameraShakeStartTime.current = currentTime;
+            setTimeout(() => {
+                setIsShaking(false);
+                setIsCameraShaking(false);
+            }, GAME_CONFIG.CRASH_SHAKE_DURATION);
+            if (settings.sfxOn) {
+                playCrashSound();
             }
+            onCrash(internalScore, internalDistance);
         },
-        [internalScore, internalDistance, onCrash, setScore]
+        [internalScore, internalDistance, onCrash]
     );
 
     // Game loop
@@ -364,10 +1001,15 @@ export default function GameCanvas({
             objectsRef.current.forEach((obj, index) => {
                 obj.mesh.position.z -= delta * GAME_CONFIG.GAME_SPEED;
 
-                // Rotate coins
+                // Animate coins with rotation and floating
                 if (obj.type === "coin") {
                     obj.mesh.rotation.x += delta * 2;
                     obj.mesh.rotation.y += delta * 3;
+
+                    // Floating animation (bobbing up and down)
+                    const baseY = (obj.mesh as any).baseY || 1;
+                    const floatOffset = (obj.mesh as any).floatOffset || 0;
+                    obj.mesh.position.y = baseY + Math.sin(time * 0.002 + floatOffset) * 0.2;
                 }
 
                 // Check collision with car
@@ -376,9 +1018,14 @@ export default function GameCanvas({
 
                 if (carBox.intersectsBox(objBox)) {
                     if (obj.type === "obstacle") {
-                        handleCollision("obstacle");
+                        handleObstacleCollision(time);
                         return;
                     } else {
+                        // Play coin sound
+                        const settings = getSettings();
+                        if (settings.sfxOn) {
+                            playCoinSound();
+                        }
                         localScore += GAME_CONFIG.COIN_SCORE;
                         setInternalScore(localScore);
                         setScore(localScore);
@@ -399,13 +1046,27 @@ export default function GameCanvas({
                     const obj = objectsRef.current[index];
                     if (obj) {
                         scene.remove(obj.mesh);
-                        obj.mesh.geometry.dispose();
-                        (obj.mesh.material as THREE.Material).dispose();
+                        disposeObject3D(obj.mesh);
                         objectsRef.current.splice(index, 1);
                     }
                 });
 
-            // Apply shake effect
+            // Apply camera shake effect
+            if (isCameraShaking) {
+                const shakeElapsed = time - cameraShakeStartTime.current;
+                if (shakeElapsed < GAME_CONFIG.CRASH_SHAKE_DURATION) {
+                    // Gradually decrease shake intensity
+                    const intensity = 1 - (shakeElapsed / GAME_CONFIG.CRASH_SHAKE_DURATION);
+                    camera.position.x = (Math.random() - 0.5) * 0.3 * intensity;
+                    camera.position.y = 8 + (Math.random() - 0.5) * 0.3 * intensity;
+                } else {
+                    // Reset camera position
+                    camera.position.x = 0;
+                    camera.position.y = 8;
+                }
+            }
+
+            // Apply car shake effect
             if (isShaking) {
                 car.position.x =
                     GAME_CONFIG.LANE_POSITIONS[currentLane] +
@@ -432,7 +1093,8 @@ export default function GameCanvas({
         countdown,
         currentLane,
         isShaking,
-        handleCollision,
+        isCameraShaking,
+        handleObstacleCollision,
         setScore,
         setDistance,
         internalScore,
@@ -491,8 +1153,7 @@ export default function GameCanvas({
             if (scene) {
                 objectsRef.current.forEach((obj) => {
                     scene.remove(obj.mesh);
-                    obj.mesh.geometry.dispose();
-                    (obj.mesh.material as THREE.Material).dispose();
+                    disposeObject3D(obj.mesh);
                 });
                 objectsRef.current = [];
             }
@@ -500,10 +1161,17 @@ export default function GameCanvas({
             setInternalScore(0);
             setInternalDistance(0);
             setIsShaking(false);
+            setIsCameraShaking(false);
 
             // Reset car position
             if (carRef.current) {
                 carRef.current.position.x = GAME_CONFIG.LANE_POSITIONS[1];
+            }
+
+            // Reset camera position
+            if (cameraRef.current) {
+                cameraRef.current.position.x = 0;
+                cameraRef.current.position.y = 8;
             }
         }
     }, [gameState]);

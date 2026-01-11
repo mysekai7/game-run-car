@@ -529,8 +529,10 @@ function GameCanvas(param) {
     const [currentLane, setCurrentLane] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(1); // 0=left, 1=center, 2=right
     const [countdown, setCountdown] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(3);
     const [isShaking, setIsShaking] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isCameraShaking, setIsCameraShaking] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [internalScore, setInternalScore] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
     const [internalDistance, setInternalDistance] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const cameraShakeStartTime = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(0);
     // Initialize ThreeJS scene
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "GameCanvas.useEffect": ()=>{
@@ -540,8 +542,8 @@ function GameCanvas(param) {
             const height = container.clientHeight;
             // Scene
             const scene = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Scene"]();
-            scene.background = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].BACKGROUND);
-            scene.fog = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fog"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].BACKGROUND, 20, 50);
+            scene.background = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_TOP);
+            scene.fog = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fog"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_BOTTOM, 30, 80);
             sceneRef.current = scene;
             // Camera
             const camera = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PerspectiveCamera"](60, width / height, 0.1, 100);
@@ -556,12 +558,19 @@ function GameCanvas(param) {
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(renderer.domElement);
             rendererRef.current = renderer;
-            // Lighting
-            const ambientLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AmbientLight"](0xffffff, 0.6);
+            // Lighting - Bright daylight
+            const ambientLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AmbientLight"](0xffffff, 0.8);
             scene.add(ambientLight);
-            const directionalLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DirectionalLight"](0xffffff, 0.8);
-            directionalLight.position.set(5, 10, -5);
+            // Sun (directional light)
+            const directionalLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DirectionalLight"](0xffffee, 1.2);
+            directionalLight.position.set(10, 20, -10);
+            directionalLight.castShadow = false; // Disable for performance
             scene.add(directionalLight);
+            // Hemisphere light for sky ambient
+            const hemisphereLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HemisphereLight"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].SKY_TOP, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].GRASS, 0.4);
+            scene.add(hemisphereLight);
+            // Create sky gradient and clouds
+            createSkyEnvironment(scene);
             // Create road
             const road = createRoad();
             scene.add(road);
@@ -571,6 +580,10 @@ function GameCanvas(param) {
             car.position.set(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[1], 0.3, 0);
             scene.add(car);
             carRef.current = car;
+            // Add environment decorations
+            addEnvironmentDecorations(scene);
+            // Add road scene elements
+            addRoadSceneElements(scene);
             // Handle resize
             const handleResize = {
                 "GameCanvas.useEffect.handleResize": ()=>{
@@ -594,10 +607,147 @@ function GameCanvas(param) {
             })["GameCanvas.useEffect"];
         }
     }["GameCanvas.useEffect"], []);
+    // Helper function to dispose of Object3D (Mesh or Group)
+    function disposeObject3D(obj) {
+        if (obj instanceof __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"]) {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) {
+                if (Array.isArray(obj.material)) {
+                    obj.material.forEach((mat)=>mat.dispose());
+                } else {
+                    obj.material.dispose();
+                }
+            }
+        }
+        // Recursively dispose children
+        obj.children.forEach((child)=>disposeObject3D(child));
+    }
+    // Create sky environment with clouds
+    function createSkyEnvironment(scene) {
+        // Create sky gradient backdrop (far plane)
+        const skyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](200, 100);
+        const skyCanvas = document.createElement('canvas');
+        skyCanvas.width = 256;
+        skyCanvas.height = 256;
+        const skyCtx = skyCanvas.getContext('2d');
+        if (skyCtx) {
+            const gradient = skyCtx.createLinearGradient(0, 0, 0, 256);
+            gradient.addColorStop(0, '#87CEEB'); // Sky blue top
+            gradient.addColorStop(0.6, '#B0E0E6'); // Powder blue middle
+            gradient.addColorStop(1, '#E0F6FF'); // Light blue horizon
+            skyCtx.fillStyle = gradient;
+            skyCtx.fillRect(0, 0, 256, 256);
+        }
+        const skyTexture = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CanvasTexture"](skyCanvas);
+        const skyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            map: skyTexture,
+            side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+        });
+        const skyBackdrop = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](skyGeometry, skyMaterial);
+        skyBackdrop.position.set(0, 20, 50);
+        scene.add(skyBackdrop);
+        // Create simple clouds
+        const cloudPositions = [
+            {
+                x: -15,
+                y: 25,
+                z: 40,
+                scale: 1
+            },
+            {
+                x: 10,
+                y: 28,
+                z: 35,
+                scale: 0.8
+            },
+            {
+                x: -5,
+                y: 30,
+                z: 45,
+                scale: 1.2
+            },
+            {
+                x: 18,
+                y: 26,
+                z: 42,
+                scale: 0.9
+            },
+            {
+                x: -20,
+                y: 29,
+                z: 38,
+                scale: 1.1
+            }
+        ];
+        cloudPositions.forEach((pos)=>{
+            const cloud = createCloud();
+            cloud.position.set(pos.x, pos.y, pos.z);
+            cloud.scale.setScalar(pos.scale);
+            scene.add(cloud);
+        });
+    }
+    // Create a simple stylized cloud
+    function createCloud() {
+        const cloud = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        const cloudMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].CLOUD,
+            transparent: true,
+            opacity: 0.9
+        });
+        // Create cloud puffs (overlapping spheres)
+        const puffPositions = [
+            {
+                x: 0,
+                y: 0,
+                z: 0,
+                scale: 1
+            },
+            {
+                x: 0.8,
+                y: 0.1,
+                z: 0,
+                scale: 0.8
+            },
+            {
+                x: -0.8,
+                y: 0.1,
+                z: 0,
+                scale: 0.8
+            },
+            {
+                x: 0.4,
+                y: 0.3,
+                z: 0,
+                scale: 0.6
+            },
+            {
+                x: -0.4,
+                y: 0.3,
+                z: 0,
+                scale: 0.6
+            }
+        ];
+        puffPositions.forEach((pos)=>{
+            const puffGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SphereGeometry"](1.5 * pos.scale, 8, 8);
+            const puff = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](puffGeometry, cloudMaterial);
+            puff.position.set(pos.x, pos.y, pos.z);
+            cloud.add(puff);
+        });
+        return cloud;
+    }
     // Create road with lanes
     function createRoad() {
         const road = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
         const dividers = [];
+        // Grass ground (sides of the road)
+        const grassGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](60, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 20);
+        const grassMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].GRASS
+        });
+        const grassMesh = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](grassGeometry, grassMaterial);
+        grassMesh.rotation.x = -Math.PI / 2;
+        grassMesh.position.set(0, -0.01, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH / 2);
+        road.add(grassMesh);
         // Road surface
         const roadGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH);
         const roadMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
@@ -608,9 +758,24 @@ function GameCanvas(param) {
         roadMesh.rotation.x = -Math.PI / 2;
         roadMesh.position.set(0, 0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH / 2 - 5);
         road.add(roadMesh);
-        // Lane dividers
+        // Road edge lines (yellow)
+        const edgeLineGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](0.2, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH);
+        const edgeLineMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].ROAD_EDGE
+        });
+        // Left edge line
+        const leftEdge = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](edgeLineGeometry, edgeLineMaterial);
+        leftEdge.rotation.x = -Math.PI / 2;
+        leftEdge.position.set(-__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH / 2 + 0.1, 0.02, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH / 2 - 5);
+        road.add(leftEdge);
+        // Right edge line
+        const rightEdge = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](edgeLineGeometry, edgeLineMaterial);
+        rightEdge.rotation.x = -Math.PI / 2;
+        rightEdge.position.set(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH / 2 - 0.1, 0.02, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH / 2 - 5);
+        road.add(rightEdge);
+        // Lane dividers (white dashed lines)
         const dividerGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](0.15, 2.5);
-        const dividerMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+        const dividerMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
             color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].LANE_DIVIDER
         });
         // Create multiple divider segments that will be animated
@@ -634,13 +799,301 @@ function GameCanvas(param) {
         dividersRef.current = dividers;
         return road;
     }
+    // Create a tree decoration
+    function createTree() {
+        const tree = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Tree trunk
+        const trunkGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.15, 0.2, 1.5, 8);
+        const trunkMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].TREE_TRUNK
+        });
+        const trunk = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](trunkGeometry, trunkMaterial);
+        trunk.position.y = 0.75;
+        tree.add(trunk);
+        // Tree foliage (3 sphere layers)
+        const foliageGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SphereGeometry"](0.6, 8, 8);
+        const foliageMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].TREE_LEAVES
+        });
+        const foliage1 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](foliageGeometry, foliageMaterial);
+        foliage1.position.y = 1.5;
+        tree.add(foliage1);
+        const foliage2 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](foliageGeometry, foliageMaterial);
+        foliage2.position.y = 1.8;
+        foliage2.scale.setScalar(0.8);
+        tree.add(foliage2);
+        const foliage3 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](foliageGeometry, foliageMaterial);
+        foliage3.position.y = 2.1;
+        foliage3.scale.setScalar(0.6);
+        tree.add(foliage3);
+        return tree;
+    }
+    // Create a street lamp
+    function createStreetLamp() {
+        const lamp = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Pole
+        const poleGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.08, 0.08, 2.5, 8);
+        const poleMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x555555,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const pole = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](poleGeometry, poleMaterial);
+        pole.position.y = 1.25;
+        lamp.add(pole);
+        // Lamp head (box shape)
+        const lampHeadGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.3, 0.2, 0.3);
+        const lampHeadMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x333333
+        });
+        const lampHead = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lampHeadGeometry, lampHeadMaterial);
+        lampHead.position.y = 2.5;
+        lamp.add(lampHead);
+        // Light source (emissive)
+        const lightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.25, 0.15, 0.25);
+        const lightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: 0xffffcc
+        });
+        const light = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lightGeometry, lightMaterial);
+        light.position.y = 2.4;
+        lamp.add(light);
+        return lamp;
+    }
+    // Create roadside fence segment
+    function createFence() {
+        const fence = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        const postMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0xffffff
+        });
+        const railMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0xffffff
+        });
+        // Two posts
+        const postGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.1, 0.8, 0.1);
+        const post1 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
+        post1.position.set(-0.4, 0.4, 0);
+        fence.add(post1);
+        const post2 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
+        post2.position.set(0.4, 0.4, 0);
+        fence.add(post2);
+        // Horizontal rails
+        const railGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.9, 0.05, 0.05);
+        const rail1 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](railGeometry, railMaterial);
+        rail1.position.y = 0.3;
+        fence.add(rail1);
+        const rail2 = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](railGeometry, railMaterial);
+        rail2.position.y = 0.6;
+        fence.add(rail2);
+        return fence;
+    }
+    // Add environment decorations to the scene
+    function addEnvironmentDecorations(scene) {
+        const decorationSpacing = 3; // Medium density: every 3 meters
+        const decorationTypes = [
+            'tree',
+            'lamp',
+            'fence',
+            'tree'
+        ]; // Pattern
+        const roadSides = [
+            -6,
+            6
+        ]; // Left and right sides of the road
+        for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH; z += decorationSpacing){
+            roadSides.forEach((sideX, sideIndex)=>{
+                const typeIndex = Math.floor((z / decorationSpacing + sideIndex) % decorationTypes.length);
+                const type = decorationTypes[typeIndex];
+                let decoration = null;
+                switch(type){
+                    case 'tree':
+                        decoration = createTree();
+                        break;
+                    case 'lamp':
+                        decoration = createStreetLamp();
+                        break;
+                    case 'fence':
+                        decoration = createFence();
+                        break;
+                }
+                if (decoration) {
+                    decoration.position.set(sideX, 0, z);
+                    // Add slight random rotation for variety
+                    decoration.rotation.y = (Math.random() - 0.5) * 0.3;
+                    scene.add(decoration);
+                }
+            });
+        }
+    }
+    // Create traffic light
+    function createTrafficLight() {
+        const trafficLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Pole
+        const poleGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.1, 0.1, 2, 8);
+        const poleMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x333333
+        });
+        const pole = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](poleGeometry, poleMaterial);
+        pole.position.y = 1;
+        trafficLight.add(pole);
+        // Light box
+        const boxGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.4, 1, 0.3);
+        const boxMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x222222
+        });
+        const box = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](boxGeometry, boxMaterial);
+        box.position.y = 2.5;
+        trafficLight.add(box);
+        // Traffic lights (red, yellow, green)
+        const lightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CircleGeometry"](0.12, 16);
+        const lightPositions = [
+            {
+                y: 2.8,
+                color: 0xff0000
+            },
+            {
+                y: 2.5,
+                color: 0xffff00
+            },
+            {
+                y: 2.2,
+                color: 0x00ff00
+            }
+        ];
+        lightPositions.forEach((param, index)=>{
+            let { y, color } = param;
+            const lightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: color,
+                transparent: true,
+                opacity: index === 2 ? 1.0 : 0.3
+            });
+            const light = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](lightGeometry, lightMaterial);
+            light.position.set(0, y, 0.16);
+            trafficLight.add(light);
+        });
+        return trafficLight;
+    }
+    // Create crosswalk (pedestrian crossing)
+    function createCrosswalk(z) {
+        const crosswalk = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        const stripeWidth = 0.8;
+        const stripeLength = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH;
+        const numStripes = 8;
+        const spacing = 0.4;
+        for(let i = 0; i < numStripes; i++){
+            const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](stripeLength, stripeWidth);
+            const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: 0xffffff,
+                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            });
+            const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
+            stripe.rotation.x = -Math.PI / 2;
+            stripe.position.set(0, 0.03, z + i * (stripeWidth + spacing));
+            crosswalk.add(stripe);
+        }
+        return crosswalk;
+    }
+    // Create road sign
+    function createRoadSign(signType) {
+        const sign = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Pole
+        const poleGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.05, 0.05, 1.5, 8);
+        const poleMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x777777
+        });
+        const pole = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](poleGeometry, poleMaterial);
+        pole.position.y = 0.75;
+        sign.add(pole);
+        // Sign board
+        const boardGeometry = signType === 'speed' ? new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CircleGeometry"](0.3, 32) : new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.5, 0.5, 0.05);
+        const boardMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: signType === 'speed' ? 0xffffff : 0xffcc00
+        });
+        const board = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](boardGeometry, boardMaterial);
+        board.position.y = 1.5;
+        sign.add(board);
+        // Red circle border for speed sign
+        if (signType === 'speed') {
+            const borderGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["RingGeometry"](0.28, 0.32, 32);
+            const borderMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: 0xff0000,
+                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            });
+            const border = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](borderGeometry, borderMaterial);
+            border.position.set(0, 1.5, 0.01);
+            sign.add(border);
+        }
+        return sign;
+    }
+    // Add road scene elements
+    function addRoadSceneElements(scene) {
+        // Add traffic lights at specific positions
+        const trafficLightPositions = [
+            {
+                x: -5,
+                z: 15
+            },
+            {
+                x: 5,
+                z: 15
+            },
+            {
+                x: -5,
+                z: 35
+            },
+            {
+                x: 5,
+                z: 35
+            }
+        ];
+        trafficLightPositions.forEach((param)=>{
+            let { x, z } = param;
+            const trafficLight = createTrafficLight();
+            trafficLight.position.set(x, 0, z);
+            scene.add(trafficLight);
+        });
+        // Add crosswalks
+        const crosswalkPositions = [
+            10,
+            30
+        ];
+        crosswalkPositions.forEach((z)=>{
+            const crosswalk = createCrosswalk(z);
+            scene.add(crosswalk);
+        });
+        // Add road signs
+        const signPositions = [
+            {
+                x: -5.5,
+                z: 5,
+                type: 'speed'
+            },
+            {
+                x: 5.5,
+                z: 20,
+                type: 'warning'
+            },
+            {
+                x: -5.5,
+                z: 40,
+                type: 'speed'
+            }
+        ];
+        signPositions.forEach((param)=>{
+            let { x, z, type } = param;
+            const sign = createRoadSign(type);
+            sign.position.set(x, 0, z);
+            scene.add(sign);
+        });
+    }
     // Create player car
     function createCar() {
         const car = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
         // Car body
         const bodyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.depth);
         const bodyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].CAR
+            color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].CAR,
+            metalness: 0.6,
+            roughness: 0.4
         });
         const body = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bodyGeometry, bodyMaterial);
         body.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height / 2;
@@ -651,10 +1104,73 @@ function GameCanvas(param) {
         roof.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height + 0.15;
         roof.position.z = -0.2;
         car.add(roof);
-        // Wheels
+        // Windshield (front)
+        const windshieldGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width * 0.68, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height * 0.5, 0.05);
+        const glassMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x88ccff,
+            transparent: true,
+            opacity: 0.4,
+            metalness: 0.9,
+            roughness: 0.1
+        });
+        const windshield = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](windshieldGeometry, glassMaterial);
+        windshield.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height + 0.1;
+        windshield.position.z = 0.3;
+        car.add(windshield);
+        // Rear window
+        const rearWindow = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](windshieldGeometry, glassMaterial);
+        rearWindow.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.height + 0.1;
+        rearWindow.position.z = -0.7;
+        car.add(rearWindow);
+        // Headlights (front)
+        const headlightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.15, 0.1);
+        const headlightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: 0xffffee
+        });
+        const leftHeadlight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](headlightGeometry, headlightMaterial);
+        leftHeadlight.position.set(-0.45, 0.35, 1.05);
+        car.add(leftHeadlight);
+        const rightHeadlight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](headlightGeometry, headlightMaterial);
+        rightHeadlight.position.set(0.45, 0.35, 1.05);
+        car.add(rightHeadlight);
+        // Taillights (rear)
+        const taillightGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.15, 0.08);
+        const taillightMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: 0xff0000
+        });
+        const leftTaillight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](taillightGeometry, taillightMaterial);
+        leftTaillight.position.set(-0.45, 0.35, -1.04);
+        car.add(leftTaillight);
+        const rightTaillight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](taillightGeometry, taillightMaterial);
+        rightTaillight.position.set(0.45, 0.35, -1.04);
+        car.add(rightTaillight);
+        // Front bumper
+        const bumperGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CAR_SIZE.width + 0.1, 0.15, 0.2);
+        const bumperMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0x333333,
+            metalness: 0.7,
+            roughness: 0.3
+        });
+        const frontBumper = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bumperGeometry, bumperMaterial);
+        frontBumper.position.set(0, 0.15, 1.1);
+        car.add(frontBumper);
+        // Rear bumper
+        const rearBumper = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bumperGeometry, bumperMaterial);
+        rearBumper.position.set(0, 0.15, -1.1);
+        car.add(rearBumper);
+        // Wheels (improved with rims)
         const wheelGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.2, 0.2, 0.15, 16);
         const wheelMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-            color: 0x333333
+            color: 0x222222,
+            metalness: 0.3,
+            roughness: 0.8
+        });
+        // Rim geometry
+        const rimGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.12, 0.12, 0.16, 8);
+        const rimMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            color: 0xcccccc,
+            metalness: 0.9,
+            roughness: 0.2
         });
         const wheelPositions = [
             {
@@ -675,82 +1191,222 @@ function GameCanvas(param) {
             }
         ];
         wheelPositions.forEach((pos)=>{
+            // Wheel tire
             const wheel = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](wheelGeometry, wheelMaterial);
             wheel.rotation.z = Math.PI / 2;
             wheel.position.set(pos.x, 0.2, pos.z);
             car.add(wheel);
+            // Wheel rim
+            const rim = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](rimGeometry, rimMaterial);
+            rim.rotation.z = Math.PI / 2;
+            rim.position.set(pos.x, 0.2, pos.z);
+            car.add(rim);
         });
         return car;
     }
     // Create obstacle
     function createObstacle(lane) {
-        const isCarObstacle = Math.random() > 0.5;
-        let mesh;
-        if (isCarObstacle) {
-            // Static car obstacle
-            const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](1.2, 0.8, 2);
-            const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
-                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].OBSTACLE_CAR
+        const obstacle = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        const obstacleType = Math.random();
+        if (obstacleType < 0.4) {
+            // Static car obstacle (improved)
+            const bodyGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](1.2, 0.7, 2);
+            const bodyMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].OBSTACLE_CAR,
+                metalness: 0.5,
+                roughness: 0.5
             });
-            mesh = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
-            mesh.position.y = 0.4;
-        } else {
-            // Cone obstacle
-            const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ConeGeometry"](0.4, 1, 8);
-            const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+            const body = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](bodyGeometry, bodyMaterial);
+            body.position.y = 0.35;
+            obstacle.add(body);
+            // Car roof
+            const roofGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.9, 0.4, 1);
+            const roof = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](roofGeometry, bodyMaterial);
+            roof.position.y = 0.75;
+            roof.position.z = -0.2;
+            obstacle.add(roof);
+            // Windows (transparent)
+            const windowGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.88, 0.35, 0.05);
+            const windowMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: 0x88ccff,
+                transparent: true,
+                opacity: 0.3
+            });
+            const rearWindow = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](windowGeometry, windowMaterial);
+            rearWindow.position.y = 0.75;
+            rearWindow.position.z = -0.72;
+            obstacle.add(rearWindow);
+            // Simple wheels
+            const wheelGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.18, 0.18, 0.12, 8);
+            const wheelMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: 0x222222
+            });
+            const wheelPositions = [
+                {
+                    x: -0.5,
+                    z: 0.6
+                },
+                {
+                    x: 0.5,
+                    z: 0.6
+                },
+                {
+                    x: -0.5,
+                    z: -0.6
+                },
+                {
+                    x: 0.5,
+                    z: -0.6
+                }
+            ];
+            wheelPositions.forEach((pos)=>{
+                const wheel = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](wheelGeometry, wheelMaterial);
+                wheel.rotation.z = Math.PI / 2;
+                wheel.position.set(pos.x, 0.18, pos.z);
+                obstacle.add(wheel);
+            });
+        } else if (obstacleType < 0.7) {
+            // Traffic cone (improved with stripes)
+            const coneGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ConeGeometry"](0.35, 0.9, 8);
+            const coneMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
                 color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].OBSTACLE_CONE
             });
-            mesh = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
-            mesh.position.y = 0.5;
+            const cone = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](coneGeometry, coneMaterial);
+            cone.position.y = 0.45;
+            obstacle.add(cone);
+            // White stripes on cone
+            const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["RingGeometry"](0.25, 0.3, 8);
+            const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: 0xffffff,
+                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            });
+            [
+                0.3,
+                0.6
+            ].forEach((yPos)=>{
+                const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
+                stripe.rotation.x = Math.PI / 2;
+                stripe.position.y = yPos;
+                obstacle.add(stripe);
+            });
+            // Cone base
+            const baseGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CylinderGeometry"](0.4, 0.4, 0.05, 8);
+            const baseMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: 0x222222
+            });
+            const base = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](baseGeometry, baseMaterial);
+            base.position.y = 0.025;
+            obstacle.add(base);
+        } else {
+            // Barrier/roadblock
+            const barrierGroup = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+            // Support posts
+            const postGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.1, 0.8, 0.1);
+            const postMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: 0xcccccc
+            });
+            const leftPost = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
+            leftPost.position.set(-0.5, 0.4, 0);
+            barrierGroup.add(leftPost);
+            const rightPost = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](postGeometry, postMaterial);
+            rightPost.position.set(0.5, 0.4, 0);
+            barrierGroup.add(rightPost);
+            // Striped bar
+            const barGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](1.1, 0.15, 0.15);
+            const barMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
+                color: 0xff6b35
+            });
+            const bar = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](barGeometry, barMaterial);
+            bar.position.y = 0.5;
+            barrierGroup.add(bar);
+            // White stripes on bar
+            for(let i = 0; i < 3; i++){
+                const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["BoxGeometry"](0.15, 0.16, 0.16);
+                const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                    color: 0xffffff
+                });
+                const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
+                stripe.position.set(-0.4 + i * 0.4, 0.5, 0);
+                barrierGroup.add(stripe);
+            }
+            obstacle.add(barrierGroup);
         }
-        mesh.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
-        mesh.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].SPAWN_DISTANCE;
-        return mesh;
+        obstacle.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
+        obstacle.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].SPAWN_DISTANCE;
+        return obstacle;
     }
     // Create coin
     function createCoin(lane) {
-        const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.3, 8, 16);
+        const coinGroup = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        // Main coin ring (Torus)
+        const geometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TorusGeometry"](__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SIZE * 0.25, 12, 24);
         const material = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshStandardMaterial"]({
             color: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLORS"].COIN,
-            metalness: 0.8,
-            roughness: 0.2
+            metalness: 1.0,
+            roughness: 0.1,
+            emissive: 0xffaa00,
+            emissiveIntensity: 0.3
         });
-        const mesh = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
-        mesh.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
-        mesh.position.y = 1;
-        mesh.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].SPAWN_DISTANCE;
-        return mesh;
-    }
-    // Handle collision
-    const handleCollision = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
-        "GameCanvas.useCallback[handleCollision]": (type)=>{
-            const settings = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$storage$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getSettings"])();
-            if (type === "obstacle") {
-                setIsShaking(true);
-                setTimeout({
-                    "GameCanvas.useCallback[handleCollision]": ()=>setIsShaking(false)
-                }["GameCanvas.useCallback[handleCollision]"], __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CRASH_SHAKE_DURATION);
-                if (settings.sfxOn) {
-                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$audio$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["playCrashSound"])();
-                }
-                onCrash(internalScore, internalDistance);
+        const coinRing = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](geometry, material);
+        coinGroup.add(coinRing);
+        // Inner star decoration
+        const starShape = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Shape"]();
+        const starPoints = 5;
+        const outerRadius = 0.3;
+        const innerRadius = 0.15;
+        for(let i = 0; i < starPoints * 2; i++){
+            const angle = i * Math.PI / starPoints;
+            const radius = i % 2 === 0 ? outerRadius : innerRadius;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            if (i === 0) {
+                starShape.moveTo(x, y);
             } else {
-                if (settings.sfxOn) {
-                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$audio$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["playCoinSound"])();
-                }
-                setInternalScore({
-                    "GameCanvas.useCallback[handleCollision]": (prev)=>prev + __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SCORE
-                }["GameCanvas.useCallback[handleCollision]"]);
-                setScore({
-                    "GameCanvas.useCallback[handleCollision]": (prev)=>prev + __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SCORE
-                }["GameCanvas.useCallback[handleCollision]"]);
+                starShape.lineTo(x, y);
             }
         }
-    }["GameCanvas.useCallback[handleCollision]"], [
+        starShape.closePath();
+        const starGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ShapeGeometry"](starShape);
+        const starMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+            color: 0xffd700,
+            side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+        });
+        const star = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](starGeometry, starMaterial);
+        coinGroup.add(star);
+        // Add point light for glow effect
+        const pointLight = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PointLight"](0xffd700, 0.5, 3);
+        pointLight.position.set(0, 0, 0);
+        coinGroup.add(pointLight);
+        coinGroup.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[lane];
+        coinGroup.position.y = 1;
+        coinGroup.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].SPAWN_DISTANCE;
+        // Store initial Y position for floating animation
+        coinGroup.baseY = 1;
+        coinGroup.floatOffset = Math.random() * Math.PI * 2;
+        return coinGroup;
+    }
+    // Handle obstacle collision
+    const handleObstacleCollision = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "GameCanvas.useCallback[handleObstacleCollision]": (currentTime)=>{
+            const settings = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$storage$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getSettings"])();
+            setIsShaking(true);
+            setIsCameraShaking(true);
+            cameraShakeStartTime.current = currentTime;
+            setTimeout({
+                "GameCanvas.useCallback[handleObstacleCollision]": ()=>{
+                    setIsShaking(false);
+                    setIsCameraShaking(false);
+                }
+            }["GameCanvas.useCallback[handleObstacleCollision]"], __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CRASH_SHAKE_DURATION);
+            if (settings.sfxOn) {
+                (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$audio$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["playCrashSound"])();
+            }
+            onCrash(internalScore, internalDistance);
+        }
+    }["GameCanvas.useCallback[handleObstacleCollision]"], [
         internalScore,
         internalDistance,
-        onCrash,
-        setScore
+        onCrash
     ]);
     // Game loop
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
@@ -816,19 +1472,28 @@ function GameCanvas(param) {
                     objectsRef.current.forEach({
                         "GameCanvas.useEffect.animate": (obj, index)=>{
                             obj.mesh.position.z -= delta * __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].GAME_SPEED;
-                            // Rotate coins
+                            // Animate coins with rotation and floating
                             if (obj.type === "coin") {
                                 obj.mesh.rotation.x += delta * 2;
                                 obj.mesh.rotation.y += delta * 3;
+                                // Floating animation (bobbing up and down)
+                                const baseY = obj.mesh.baseY || 1;
+                                const floatOffset = obj.mesh.floatOffset || 0;
+                                obj.mesh.position.y = baseY + Math.sin(time * 0.002 + floatOffset) * 0.2;
                             }
                             // Check collision with car
                             const carBox = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Box3"]().setFromObject(car);
                             const objBox = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Box3"]().setFromObject(obj.mesh);
                             if (carBox.intersectsBox(objBox)) {
                                 if (obj.type === "obstacle") {
-                                    handleCollision("obstacle");
+                                    handleObstacleCollision(time);
                                     return;
                                 } else {
+                                    // Play coin sound
+                                    const settings = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$storage$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getSettings"])();
+                                    if (settings.sfxOn) {
+                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$audio$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["playCoinSound"])();
+                                    }
                                     localScore += __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].COIN_SCORE;
                                     setInternalScore(localScore);
                                     setScore(localScore);
@@ -849,13 +1514,26 @@ function GameCanvas(param) {
                             const obj = objectsRef.current[index];
                             if (obj) {
                                 scene.remove(obj.mesh);
-                                obj.mesh.geometry.dispose();
-                                obj.mesh.material.dispose();
+                                disposeObject3D(obj.mesh);
                                 objectsRef.current.splice(index, 1);
                             }
                         }
                     }["GameCanvas.useEffect.animate"]);
-                    // Apply shake effect
+                    // Apply camera shake effect
+                    if (isCameraShaking) {
+                        const shakeElapsed = time - cameraShakeStartTime.current;
+                        if (shakeElapsed < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CRASH_SHAKE_DURATION) {
+                            // Gradually decrease shake intensity
+                            const intensity = 1 - shakeElapsed / __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].CRASH_SHAKE_DURATION;
+                            camera.position.x = (Math.random() - 0.5) * 0.3 * intensity;
+                            camera.position.y = 8 + (Math.random() - 0.5) * 0.3 * intensity;
+                        } else {
+                            // Reset camera position
+                            camera.position.x = 0;
+                            camera.position.y = 8;
+                        }
+                    }
+                    // Apply car shake effect
                     if (isShaking) {
                         car.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[currentLane] + (Math.random() - 0.5) * 0.2;
                     } else {
@@ -881,7 +1559,8 @@ function GameCanvas(param) {
         countdown,
         currentLane,
         isShaking,
-        handleCollision,
+        isCameraShaking,
+        handleObstacleCollision,
         setScore,
         setDistance,
         internalScore,
@@ -951,8 +1630,7 @@ function GameCanvas(param) {
                     objectsRef.current.forEach({
                         "GameCanvas.useEffect": (obj)=>{
                             scene.remove(obj.mesh);
-                            obj.mesh.geometry.dispose();
-                            obj.mesh.material.dispose();
+                            disposeObject3D(obj.mesh);
                         }
                     }["GameCanvas.useEffect"]);
                     objectsRef.current = [];
@@ -961,9 +1639,15 @@ function GameCanvas(param) {
                 setInternalScore(0);
                 setInternalDistance(0);
                 setIsShaking(false);
+                setIsCameraShaking(false);
                 // Reset car position
                 if (carRef.current) {
                     carRef.current.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].LANE_POSITIONS[1];
+                }
+                // Reset camera position
+                if (cameraRef.current) {
+                    cameraRef.current.position.x = 0;
+                    cameraRef.current.position.y = 8;
                 }
             }
         }
@@ -1064,7 +1748,7 @@ function GameCanvas(param) {
                 className: "w-full h-full"
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 585,
+                lineNumber: 1253,
                 columnNumber: 13
             }, this),
             gameState !== "crashed" && countdown === null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$GameHUD$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1072,7 +1756,7 @@ function GameCanvas(param) {
                 distance: internalDistance
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 589,
+                lineNumber: 1257,
                 columnNumber: 17
             }, this),
             countdown !== null && countdown > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1082,19 +1766,19 @@ function GameCanvas(param) {
                     children: countdown
                 }, void 0, false, {
                     fileName: "[project]/components/GameCanvas.tsx",
-                    lineNumber: 595,
+                    lineNumber: 1263,
                     columnNumber: 21
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 594,
+                lineNumber: 1262,
                 columnNumber: 17
             }, this),
             gameState === "paused" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$PauseOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 onResume: onResume
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 600,
+                lineNumber: 1268,
                 columnNumber: 40
             }, this),
             gameState === "crashed" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$CrashOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1103,17 +1787,17 @@ function GameCanvas(param) {
                 onRetry: onRetry
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 604,
+                lineNumber: 1272,
                 columnNumber: 17
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/GameCanvas.tsx",
-        lineNumber: 584,
+        lineNumber: 1252,
         columnNumber: 9
     }, this);
 }
-_s(GameCanvas, "3SzLXt8Qxeb8TJfEAIvVxQMU8oU=");
+_s(GameCanvas, "akmLBm45ZBVkBW065GLkCm+D2Jk=");
 _c = GameCanvas;
 var _c;
 __turbopack_context__.k.register(_c, "GameCanvas");
