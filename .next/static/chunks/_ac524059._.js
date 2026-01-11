@@ -526,6 +526,10 @@ function GameCanvas(param) {
     });
     const lastDistanceRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(0);
     const roadOffsetRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(0);
+    // Refs for scrolling environment objects
+    const environmentDecorationsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
+    const roadSceneElementsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
+    const cloudsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
     const [currentLane, setCurrentLane] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(1); // 0=left, 1=center, 2=right
     const [countdown, setCountdown] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(3);
     const [isShaking, setIsShaking] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -646,45 +650,31 @@ function GameCanvas(param) {
         const skyBackdrop = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](skyGeometry, skyMaterial);
         skyBackdrop.position.set(0, 20, 50);
         scene.add(skyBackdrop);
-        // Create simple clouds
-        const cloudPositions = [
-            {
-                x: -15,
-                y: 25,
-                z: 40,
-                scale: 1
-            },
-            {
-                x: 10,
-                y: 28,
-                z: 35,
-                scale: 0.8
-            },
-            {
-                x: -5,
-                y: 30,
-                z: 45,
-                scale: 1.2
-            },
-            {
-                x: 18,
-                y: 26,
-                z: 42,
-                scale: 0.9
-            },
-            {
-                x: -20,
-                y: 29,
-                z: 38,
-                scale: 1.1
-            }
-        ];
-        cloudPositions.forEach((pos)=>{
-            const cloud = createCloud();
-            cloud.position.set(pos.x, pos.y, pos.z);
-            cloud.scale.setScalar(pos.scale);
-            scene.add(cloud);
-        });
+        // Create clouds distributed along the road length for scrolling
+        const clouds = [];
+        for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 20; z += 12){
+            // Create 2-3 clouds per row at different x positions
+            const cloudConfigs = [
+                {
+                    x: -15 + Math.random() * 5,
+                    y: 22 + Math.random() * 8,
+                    scale: 0.8 + Math.random() * 0.5
+                },
+                {
+                    x: 10 + Math.random() * 8,
+                    y: 24 + Math.random() * 6,
+                    scale: 0.7 + Math.random() * 0.6
+                }
+            ];
+            cloudConfigs.forEach((config)=>{
+                const cloud = createCloud();
+                cloud.position.set(config.x, config.y, z + Math.random() * 10);
+                cloud.scale.setScalar(config.scale);
+                scene.add(cloud);
+                clouds.push(cloud);
+            });
+        }
+        cloudsRef.current = clouds;
     }
     // Create a simple stylized cloud
     function createCloud() {
@@ -899,6 +889,7 @@ function GameCanvas(param) {
             -6,
             6
         ]; // Left and right sides of the road
+        const decorations = [];
         for(let z = -10; z < __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH; z += decorationSpacing){
             roadSides.forEach((sideX, sideIndex)=>{
                 const typeIndex = Math.floor((z / decorationSpacing + sideIndex) % decorationTypes.length);
@@ -920,9 +911,11 @@ function GameCanvas(param) {
                     // Add slight random rotation for variety
                     decoration.rotation.y = (Math.random() - 0.5) * 0.3;
                     scene.add(decoration);
+                    decorations.push(decoration);
                 }
             });
         }
+        environmentDecorationsRef.current = decorations;
     }
     // Create traffic light
     function createTrafficLight() {
@@ -972,26 +965,6 @@ function GameCanvas(param) {
         });
         return trafficLight;
     }
-    // Create crosswalk (pedestrian crossing)
-    function createCrosswalk(z) {
-        const crosswalk = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
-        const stripeWidth = 0.8;
-        const stripeLength = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH;
-        const numStripes = 8;
-        const spacing = 0.4;
-        for(let i = 0; i < numStripes; i++){
-            const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](stripeLength, stripeWidth);
-            const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
-                color: 0xffffff,
-                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
-            });
-            const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
-            stripe.rotation.x = -Math.PI / 2;
-            stripe.position.set(0, 0.03, z + i * (stripeWidth + spacing));
-            crosswalk.add(stripe);
-        }
-        return crosswalk;
-    }
     // Create road sign
     function createRoadSign(signType) {
         const sign = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
@@ -1026,6 +999,7 @@ function GameCanvas(param) {
     }
     // Add road scene elements
     function addRoadSceneElements(scene) {
+        const elements = [];
         // Add traffic lights at specific positions
         const trafficLightPositions = [
             {
@@ -1043,6 +1017,14 @@ function GameCanvas(param) {
             {
                 x: 5,
                 z: 35
+            },
+            {
+                x: -5,
+                z: 55
+            },
+            {
+                x: 5,
+                z: 55
             }
         ];
         trafficLightPositions.forEach((param)=>{
@@ -1050,15 +1032,18 @@ function GameCanvas(param) {
             const trafficLight = createTrafficLight();
             trafficLight.position.set(x, 0, z);
             scene.add(trafficLight);
+            elements.push(trafficLight);
         });
-        // Add crosswalks
+        // Add crosswalks as groups that can be moved
         const crosswalkPositions = [
             10,
-            30
+            30,
+            50
         ];
         crosswalkPositions.forEach((z)=>{
-            const crosswalk = createCrosswalk(z);
+            const crosswalk = createCrosswalkGroup(z);
             scene.add(crosswalk);
+            elements.push(crosswalk);
         });
         // Add road signs
         const signPositions = [
@@ -1076,6 +1061,11 @@ function GameCanvas(param) {
                 x: -5.5,
                 z: 40,
                 type: 'speed'
+            },
+            {
+                x: 5.5,
+                z: 60,
+                type: 'warning'
             }
         ];
         signPositions.forEach((param)=>{
@@ -1083,7 +1073,30 @@ function GameCanvas(param) {
             const sign = createRoadSign(type);
             sign.position.set(x, 0, z);
             scene.add(sign);
+            elements.push(sign);
         });
+        roadSceneElementsRef.current = elements;
+    }
+    // Create crosswalk as a movable group
+    function createCrosswalkGroup(baseZ) {
+        const crosswalk = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Group"]();
+        const stripeWidth = 0.8;
+        const stripeLength = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_WIDTH;
+        const numStripes = 8;
+        const spacing = 0.4;
+        for(let i = 0; i < numStripes; i++){
+            const stripeGeometry = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PlaneGeometry"](stripeLength, stripeWidth);
+            const stripeMaterial = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshBasicMaterial"]({
+                color: 0xffffff,
+                side: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DoubleSide"]
+            });
+            const stripe = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$module$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Mesh"](stripeGeometry, stripeMaterial);
+            stripe.rotation.x = -Math.PI / 2;
+            stripe.position.set(0, 0.03, i * (stripeWidth + spacing));
+            crosswalk.add(stripe);
+        }
+        crosswalk.position.z = baseZ;
+        return crosswalk;
     }
     // Create player car
     function createCar() {
@@ -1436,6 +1449,41 @@ function GameCanvas(param) {
                             }
                         }
                     }["GameCanvas.useEffect.animate"]);
+                    // Move environment decorations (trees, lamps, fences)
+                    const decorationTotalLength = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 10;
+                    environmentDecorationsRef.current.forEach({
+                        "GameCanvas.useEffect.animate": (decoration)=>{
+                            decoration.position.z -= delta * __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].GAME_SPEED;
+                            // Reset position when it goes behind the player
+                            if (decoration.position.z < -15) {
+                                decoration.position.z += decorationTotalLength;
+                            }
+                        }
+                    }["GameCanvas.useEffect.animate"]);
+                    // Move road scene elements (traffic lights, crosswalks, signs)
+                    roadSceneElementsRef.current.forEach({
+                        "GameCanvas.useEffect.animate": (element)=>{
+                            element.position.z -= delta * __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].GAME_SPEED;
+                            // Reset position when it goes behind the player
+                            if (element.position.z < -15) {
+                                element.position.z += decorationTotalLength;
+                            }
+                        }
+                    }["GameCanvas.useEffect.animate"]);
+                    // Move clouds (slower speed for parallax effect)
+                    const cloudSpeed = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].GAME_SPEED * 0.3; // Clouds move slower
+                    const cloudTotalLength = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].ROAD_LENGTH + 30;
+                    cloudsRef.current.forEach({
+                        "GameCanvas.useEffect.animate": (cloud)=>{
+                            cloud.position.z -= delta * cloudSpeed;
+                            // Reset position when it goes behind the player
+                            if (cloud.position.z < -20) {
+                                cloud.position.z += cloudTotalLength;
+                                // Randomize x position slightly for variety
+                                cloud.position.x += (Math.random() - 0.5) * 5;
+                            }
+                        }
+                    }["GameCanvas.useEffect.animate"]);
                     // Spawn obstacles
                     if (time - lastSpawnRef.current.obstacle > __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GAME_CONFIG"].OBSTACLE_SPAWN_INTERVAL) {
                         const lane = Math.floor(Math.random() * 3);
@@ -1748,7 +1796,7 @@ function GameCanvas(param) {
                 className: "w-full h-full"
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1253,
+                lineNumber: 1310,
                 columnNumber: 13
             }, this),
             gameState !== "crashed" && countdown === null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$GameHUD$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1756,7 +1804,7 @@ function GameCanvas(param) {
                 distance: internalDistance
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1257,
+                lineNumber: 1314,
                 columnNumber: 17
             }, this),
             countdown !== null && countdown > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1766,19 +1814,19 @@ function GameCanvas(param) {
                     children: countdown
                 }, void 0, false, {
                     fileName: "[project]/components/GameCanvas.tsx",
-                    lineNumber: 1263,
+                    lineNumber: 1320,
                     columnNumber: 21
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1262,
+                lineNumber: 1319,
                 columnNumber: 17
             }, this),
             gameState === "paused" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$PauseOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 onResume: onResume
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1268,
+                lineNumber: 1325,
                 columnNumber: 40
             }, this),
             gameState === "crashed" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$CrashOverlay$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1787,17 +1835,17 @@ function GameCanvas(param) {
                 onRetry: onRetry
             }, void 0, false, {
                 fileName: "[project]/components/GameCanvas.tsx",
-                lineNumber: 1272,
+                lineNumber: 1329,
                 columnNumber: 17
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/GameCanvas.tsx",
-        lineNumber: 1252,
+        lineNumber: 1309,
         columnNumber: 9
     }, this);
 }
-_s(GameCanvas, "akmLBm45ZBVkBW065GLkCm+D2Jk=");
+_s(GameCanvas, "dIhzVjCATg8e18NgNnD/2WKi0l8=");
 _c = GameCanvas;
 var _c;
 __turbopack_context__.k.register(_c, "GameCanvas");

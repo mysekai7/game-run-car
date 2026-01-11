@@ -56,6 +56,11 @@ export default function GameCanvas({
     const lastDistanceRef = useRef<number>(0);
     const roadOffsetRef = useRef<number>(0);
 
+    // Refs for scrolling environment objects
+    const environmentDecorationsRef = useRef<THREE.Group[]>([]);
+    const roadSceneElementsRef = useRef<THREE.Group[]>([]);
+    const cloudsRef = useRef<THREE.Group[]>([]);
+
     const [currentLane, setCurrentLane] = useState(1); // 0=left, 1=center, 2=right
     const [countdown, setCountdown] = useState<number | null>(3);
     const [isShaking, setIsShaking] = useState(false);
@@ -192,21 +197,24 @@ export default function GameCanvas({
         skyBackdrop.position.set(0, 20, 50);
         scene.add(skyBackdrop);
 
-        // Create simple clouds
-        const cloudPositions = [
-            { x: -15, y: 25, z: 40, scale: 1 },
-            { x: 10, y: 28, z: 35, scale: 0.8 },
-            { x: -5, y: 30, z: 45, scale: 1.2 },
-            { x: 18, y: 26, z: 42, scale: 0.9 },
-            { x: -20, y: 29, z: 38, scale: 1.1 },
-        ];
+        // Create clouds distributed along the road length for scrolling
+        const clouds: THREE.Group[] = [];
+        for (let z = -10; z < GAME_CONFIG.ROAD_LENGTH + 20; z += 12) {
+            // Create 2-3 clouds per row at different x positions
+            const cloudConfigs = [
+                { x: -15 + Math.random() * 5, y: 22 + Math.random() * 8, scale: 0.8 + Math.random() * 0.5 },
+                { x: 10 + Math.random() * 8, y: 24 + Math.random() * 6, scale: 0.7 + Math.random() * 0.6 },
+            ];
 
-        cloudPositions.forEach(pos => {
-            const cloud = createCloud();
-            cloud.position.set(pos.x, pos.y, pos.z);
-            cloud.scale.setScalar(pos.scale);
-            scene.add(cloud);
-        });
+            cloudConfigs.forEach(config => {
+                const cloud = createCloud();
+                cloud.position.set(config.x, config.y, z + Math.random() * 10);
+                cloud.scale.setScalar(config.scale);
+                scene.add(cloud);
+                clouds.push(cloud);
+            });
+        }
+        cloudsRef.current = clouds;
     }
 
     // Create a simple stylized cloud
@@ -422,6 +430,7 @@ export default function GameCanvas({
         const decorationSpacing = 3; // Medium density: every 3 meters
         const decorationTypes = ['tree', 'lamp', 'fence', 'tree']; // Pattern
         const roadSides = [-6, 6]; // Left and right sides of the road
+        const decorations: THREE.Group[] = [];
 
         for (let z = -10; z < GAME_CONFIG.ROAD_LENGTH; z += decorationSpacing) {
             roadSides.forEach((sideX, sideIndex) => {
@@ -446,9 +455,11 @@ export default function GameCanvas({
                     // Add slight random rotation for variety
                     decoration.rotation.y = (Math.random() - 0.5) * 0.3;
                     scene.add(decoration);
+                    decorations.push(decoration);
                 }
             });
         }
+        environmentDecorationsRef.current = decorations;
     }
 
     // Create traffic light
@@ -491,29 +502,6 @@ export default function GameCanvas({
         return trafficLight;
     }
 
-    // Create crosswalk (pedestrian crossing)
-    function createCrosswalk(z: number): THREE.Group {
-        const crosswalk = new THREE.Group();
-        const stripeWidth = 0.8;
-        const stripeLength = GAME_CONFIG.ROAD_WIDTH;
-        const numStripes = 8;
-        const spacing = 0.4;
-
-        for (let i = 0; i < numStripes; i++) {
-            const stripeGeometry = new THREE.PlaneGeometry(stripeLength, stripeWidth);
-            const stripeMaterial = new THREE.MeshBasicMaterial({
-                color: 0xffffff,
-                side: THREE.DoubleSide,
-            });
-            const stripe = new THREE.Mesh(stripeGeometry, stripeMaterial);
-            stripe.rotation.x = -Math.PI / 2;
-            stripe.position.set(0, 0.03, z + i * (stripeWidth + spacing));
-            crosswalk.add(stripe);
-        }
-
-        return crosswalk;
-    }
-
     // Create road sign
     function createRoadSign(signType: 'speed' | 'warning'): THREE.Group {
         const sign = new THREE.Group();
@@ -554,25 +542,31 @@ export default function GameCanvas({
 
     // Add road scene elements
     function addRoadSceneElements(scene: THREE.Scene) {
+        const elements: THREE.Group[] = [];
+
         // Add traffic lights at specific positions
         const trafficLightPositions = [
             { x: -5, z: 15 },
             { x: 5, z: 15 },
             { x: -5, z: 35 },
             { x: 5, z: 35 },
+            { x: -5, z: 55 },
+            { x: 5, z: 55 },
         ];
 
         trafficLightPositions.forEach(({ x, z }) => {
             const trafficLight = createTrafficLight();
             trafficLight.position.set(x, 0, z);
             scene.add(trafficLight);
+            elements.push(trafficLight);
         });
 
-        // Add crosswalks
-        const crosswalkPositions = [10, 30];
+        // Add crosswalks as groups that can be moved
+        const crosswalkPositions = [10, 30, 50];
         crosswalkPositions.forEach(z => {
-            const crosswalk = createCrosswalk(z);
+            const crosswalk = createCrosswalkGroup(z);
             scene.add(crosswalk);
+            elements.push(crosswalk);
         });
 
         // Add road signs
@@ -580,13 +574,41 @@ export default function GameCanvas({
             { x: -5.5, z: 5, type: 'speed' as const },
             { x: 5.5, z: 20, type: 'warning' as const },
             { x: -5.5, z: 40, type: 'speed' as const },
+            { x: 5.5, z: 60, type: 'warning' as const },
         ];
 
         signPositions.forEach(({ x, z, type }) => {
             const sign = createRoadSign(type);
             sign.position.set(x, 0, z);
             scene.add(sign);
+            elements.push(sign);
         });
+
+        roadSceneElementsRef.current = elements;
+    }
+
+    // Create crosswalk as a movable group
+    function createCrosswalkGroup(baseZ: number): THREE.Group {
+        const crosswalk = new THREE.Group();
+        const stripeWidth = 0.8;
+        const stripeLength = GAME_CONFIG.ROAD_WIDTH;
+        const numStripes = 8;
+        const spacing = 0.4;
+
+        for (let i = 0; i < numStripes; i++) {
+            const stripeGeometry = new THREE.PlaneGeometry(stripeLength, stripeWidth);
+            const stripeMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                side: THREE.DoubleSide,
+            });
+            const stripe = new THREE.Mesh(stripeGeometry, stripeMaterial);
+            stripe.rotation.x = -Math.PI / 2;
+            stripe.position.set(0, 0.03, i * (stripeWidth + spacing));
+            crosswalk.add(stripe);
+        }
+
+        crosswalk.position.z = baseZ;
+        return crosswalk;
     }
 
     // Create player car
@@ -967,6 +989,41 @@ export default function GameCanvas({
                 // Reset divider position when it goes behind the player
                 if (divider.position.z < -10) {
                     divider.position.z += totalLength;
+                }
+            });
+
+            // Move environment decorations (trees, lamps, fences)
+            const decorationTotalLength = GAME_CONFIG.ROAD_LENGTH + 10;
+            environmentDecorationsRef.current.forEach((decoration) => {
+                decoration.position.z -= delta * GAME_CONFIG.GAME_SPEED;
+
+                // Reset position when it goes behind the player
+                if (decoration.position.z < -15) {
+                    decoration.position.z += decorationTotalLength;
+                }
+            });
+
+            // Move road scene elements (traffic lights, crosswalks, signs)
+            roadSceneElementsRef.current.forEach((element) => {
+                element.position.z -= delta * GAME_CONFIG.GAME_SPEED;
+
+                // Reset position when it goes behind the player
+                if (element.position.z < -15) {
+                    element.position.z += decorationTotalLength;
+                }
+            });
+
+            // Move clouds (slower speed for parallax effect)
+            const cloudSpeed = GAME_CONFIG.GAME_SPEED * 0.3; // Clouds move slower
+            const cloudTotalLength = GAME_CONFIG.ROAD_LENGTH + 30;
+            cloudsRef.current.forEach((cloud) => {
+                cloud.position.z -= delta * cloudSpeed;
+
+                // Reset position when it goes behind the player
+                if (cloud.position.z < -20) {
+                    cloud.position.z += cloudTotalLength;
+                    // Randomize x position slightly for variety
+                    cloud.position.x += (Math.random() - 0.5) * 5;
                 }
             });
 

@@ -2,8 +2,8 @@
   "[project]/components/GameCanvas.tsx [app-client] (ecmascript, next/dynamic entry)": {
     "id": "[project]/components/GameCanvas.tsx [app-client] (ecmascript, next/dynamic entry)",
     "files": [
-      "static/chunks/node_modules_three_build_three_module_f7d46d9b.js",
       "static/chunks/_ac524059._.js",
+      "static/chunks/node_modules_three_build_three_module_f7d46d9b.js",
       "static/chunks/components_GameCanvas_tsx_32e534e3._.js"
     ]
   }
